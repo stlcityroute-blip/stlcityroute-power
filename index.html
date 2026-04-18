@@ -61,9 +61,6 @@
 // fully automatic. You never need to edit a version number.
 // ═══════════════════════════════════════════════════════════
 
-// Fallback version — overwritten by GitHub Actions on deploy
-const SW_CACHE_VERSION = 'stlcityroute-%%VERSION%%';
-
 window._swState = {
   registered: false, scope: null, updateAvailable: false,
   registration: null, protocol: location.protocol
@@ -131,8 +128,7 @@ function listenForInstallPrompt() {
     // Show install button in settings if open
     const wrap = document.getElementById('settings-install-btn-wrap');
     if (wrap) wrap.style.display = 'block';
-    console.log('[PWA] Install prompt ready');
-  });
+      });
 
   window.addEventListener('appinstalled', () => {
     window._deferredInstallPrompt = null;
@@ -142,8 +138,7 @@ function listenForInstallPrompt() {
     const promptEl = document.getElementById('pwa-prompt');
     if (promptEl) promptEl.style.display = 'none';
     localStorage.setItem('pwa-installed', '1');
-    console.log('[PWA] App installed to home screen');
-  });
+      });
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,26 +148,26 @@ function listenForInstallPrompt() {
 <!-- Tesseract.js loaded lazily on first scan — not on startup -->
 <style>
 :root {
-  --forest:#1a3320;--moss:#2d5a3d;--leaf:#4a8c5c;--lime:#7ec850;
-  --pale:#c8e6c9;--bark:#8b6f47;--soil:#3d2b1f;--cream:#f5f0e8;
-  --warn:#e8a020;--danger:#c0392b;--sky:#e8f5e9;
-  --card:rgba(255,255,255,0.97);--shadow:0 4px 24px rgba(26,51,32,0.18);--radius:14px;
+  --forest:#0d2b6b;--moss:#1a4a9c;--leaf:#2563eb;--lime:#f5c518;
+  --pale:#fef9e7;--bark:#8b6f47;--soil:#3d2b1f;--cream:#f5f0e8;
+  --warn:#e8a020;--danger:#c0392b;--sky:#e8f0fe;
+  --card:rgba(255,255,255,0.97);--shadow:0 4px 24px rgba(13,43,107,0.18);--radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Space Mono',monospace;background:var(--forest);min-height:100dvh;color:var(--forest);overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(126,200,80,0.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(45,90,61,0.3) 0%,transparent 60%),linear-gradient(160deg,#1a3320 0%,#0f2218 100%);z-index:0;pointer-events:none}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(245,197,24,0.07) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(26,74,156,0.35) 0%,transparent 60%),linear-gradient(160deg,#0d2b6b 0%,#071840 100%);z-index:0;pointer-events:none}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 
 /* HEADER — two-row full-width layout */
 header{
   display:flex;flex-direction:column;width:100%;
-  border-bottom:1px solid rgba(126,200,80,0.2);
+  border-bottom:1px solid rgba(245,197,24,0.25);
   padding:0;overflow:visible;
 }
 .header-title-row{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   width:100%;padding:8px 12px 5px;
-  border-bottom:1px solid rgba(126,200,80,0.1);
+  border-bottom:1px solid rgba(245,197,24,0.1);
 }
 .header-title-row h1{
   font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;
@@ -186,15 +181,15 @@ header{
   display:flex;align-items:center;justify-content:space-between;
   width:100%;padding:5px 10px;gap:6px;
 }
-.date-badge{background:rgba(126,200,80,0.12);border:1px solid rgba(126,200,80,0.25);border-radius:7px;padding:4px 8px;text-align:center;flex-shrink:0}
+.date-badge{background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.3);border-radius:7px;padding:4px 8px;text-align:center;flex-shrink:0}
 .date-badge .day{font-family:'Syne',sans-serif;font-weight:700;font-size:0.68rem;color:var(--lime);line-height:1}
-.date-badge .date-str{font-size:0.52rem;color:rgba(200,230,201,0.5);letter-spacing:0.5px}
+.date-badge .date-str{font-size:0.52rem;color:rgba(180,205,255,0.55);letter-spacing:0.5px}
 
 /* TABS */
 .tab-nav{display:flex;gap:1px;padding:4px 6px;background:rgba(0,0,0,0.2)}
-.tab-btn{flex:1;padding:3px 1px;border:none;border-radius:6px;background:transparent;color:rgba(200,230,201,0.45);font-family:'Syne',sans-serif;font-weight:700;font-size:0.44rem;letter-spacing:0.1px;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.tab-btn{flex:1;padding:3px 1px;border:none;border-radius:6px;background:transparent;color:rgba(180,200,240,0.55);font-family:'Syne',sans-serif;font-weight:700;font-size:0.44rem;letter-spacing:0.1px;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .tab-btn .tab-icon{font-size:0.68rem;line-height:1}
-.tab-btn.active{background:rgba(126,200,80,0.18);color:var(--lime);border:1px solid rgba(126,200,80,0.3)}
+.tab-btn.active{background:rgba(245,197,24,0.15);color:var(--lime);border:1px solid rgba(245,197,24,0.4)}
 
 /* CONTENT */
 .content{flex:1;padding:12px 14px;overflow-y:auto}
@@ -252,13 +247,13 @@ header{
 .form-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.76rem;color:var(--forest);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .input-row{display:flex;gap:7px;margin-bottom:7px;align-items:stretch}
 .input-field{flex:1;padding:9px 11px;border:1.5px solid #ddd;border-radius:9px;font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--forest);background:#fafafa;outline:none;transition:border-color 0.2s}
-.input-field:focus{border-color:var(--leaf);background:white}
+.input-field:focus{border-color:var(--leaf);background:white;box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
 .select-field{padding:9px 10px;border:1.5px solid #ddd;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.7rem;color:var(--forest);background:#fafafa;cursor:pointer;outline:none}
-.btn-add{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--moss),var(--leaf));color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:0.8rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s;margin-top:4px}
+.btn-add{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--moss),var(--leaf));color:var(--lime);font-family:'Syne',sans-serif;font-weight:800;font-size:0.8rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s;margin-top:4px}
 .btn-add:active{transform:scale(0.98);opacity:0.9}
 
 /* ROUTE SCREEN */
-.route-summary{background:linear-gradient(135deg,var(--moss),var(--forest));border-radius:var(--radius);padding:14px;margin-bottom:12px;color:white;display:flex;gap:10px;align-items:center}
+.route-summary{background:linear-gradient(135deg,#1a4a9c,#0d2b6b);border-radius:var(--radius);padding:14px;margin-bottom:12px;color:white;display:flex;gap:10px;align-items:center}
 .route-stats{display:flex;gap:12px;flex:1}
 .stat-item{text-align:center}
 .stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--lime);line-height:1}
@@ -269,12 +264,7 @@ header{
 .route-card{background:var(--card);border-radius:var(--radius);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
 .route-stop{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid #f0f0f0;position:relative;transition:background 0.15s}
 .route-stop:last-child{border-bottom:none}
-.route-stop.drag-over{background:rgba(126,200,80,0.12);border-top:2px solid var(--leaf)}
-.route-stop.dragging{opacity:0.4}
 .route-stop-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;flex-shrink:0;color:white}
-.drag-handle{width:20px;height:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:grab;flex-shrink:0;opacity:0.35;padding:0 2px}
-.drag-handle:active{cursor:grabbing;opacity:0.7}
-.drag-handle span{display:block;width:14px;height:2px;background:var(--moss);border-radius:1px}
 .route-stop-info{flex:1}
 .route-stop-addr{font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:var(--forest)}
 .route-stop-meta{font-size:0.6rem;color:#888;margin-top:2px}
@@ -311,7 +301,7 @@ header{
 .due-soon{color:#2980b9}
 
 /* OPTIMIZE BUTTON */
-.btn-optimize{width:100%;padding:12px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#4a8c5c,#7ec850);color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-optimize{width:100%;padding:12px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#1a4a9c,#2563eb);color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:7px}
 .btn-optimize:active{transform:scale(0.98)}
 .btn-optimize:disabled{opacity:0.4;cursor:not-allowed}
 .progress-bar-wrap{background:rgba(255,255,255,0.1);border-radius:20px;height:5px;margin:8px 0 0;overflow:hidden}
@@ -321,7 +311,7 @@ header{
 .btn-scan{width:42px;height:42px;border-radius:50%;border:2px solid var(--leaf);background:var(--sky);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
 .btn-scan:active{transform:scale(0.93);background:var(--pale)}
 .btn-scan.scanning{background:#fff3cd;border-color:var(--warn);animation:pulse 1s infinite}
-.scan-preview{width:100%;border-radius:10px;margin-bottom:8px;max-height:140px;object-fit:cover;display:none;border:2px solid var(--pale)}
+.scan-preview{width:100%;border-radius:10px;margin-bottom:8px;max-height:140px;object-fit:cover;display:none;border:2px solid var(--sky)}
 .scan-result-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #eee;font-size:0.72rem;font-family:'Syne',sans-serif;font-weight:600;color:var(--forest)}
 .scan-result-row:last-child{border-bottom:none}
 .scan-result-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--leaf);flex-shrink:0;cursor:pointer}
@@ -439,11 +429,13 @@ header{
     <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;color:var(--forest);margin-bottom:14px">⚙️ Settings</div>
 
     <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.68rem;color:var(--forest);letter-spacing:1px;margin-bottom:4px">📷 ANTHROPIC API KEY</div>
-    <div style="font-size:0.56rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:6px">Required for photo scanning — console.anthropic.com</div>
+    <div style="font-size:0.56rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:6px">Required for photo scanning — console.anthropic.com · Encrypted on device with your PIN</div>
     <div id="settings-key-display" style="font-size:0.62rem;font-family:'Space Mono',monospace;color:#555;background:#f5f5f5;border-radius:8px;padding:6px 10px;margin-bottom:7px;word-break:break-all">Not set — photo scan unavailable</div>
-    <input type="text" id="settings-key-input" class="input-field" placeholder="sk-ant-..." style="margin-bottom:6px;font-size:0.7rem">
+    <input type="text" id="settings-key-input" class="input-field" placeholder="sk-ant-..." style="margin-bottom:6px;font-size:0.7rem" autocomplete="off">
+    <input type="password" id="settings-key-pin" class="input-field" placeholder="Set a 4+ digit PIN to encrypt your key" style="margin-bottom:6px;font-size:0.7rem" autocomplete="new-password" maxlength="20">
+    <div style="font-size:0.54rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:8px">PIN protects your key — you'll need it each session. Don't lose it.</div>
     <div style="display:flex;gap:6px;margin-bottom:12px">
-      <button class="btn-sm btn-nav" style="flex:1;padding:8px" onclick="saveSettingsKey()">💾 SAVE</button>
+      <button class="btn-sm btn-nav" style="flex:1;padding:8px" onclick="saveSettingsKey()">💾 SAVE &amp; ENCRYPT</button>
       <button class="btn-sm btn-del" style="flex:1;padding:8px" onclick="clearSettingsKey()">🗑 CLEAR</button>
     </div>
 
@@ -689,9 +681,12 @@ header{
 
 <header>
   <!-- Row 1: App title — full width -->
-  <div class="header-title-row">
-    <h1>STLCityRoute</h1>
-    <p>City of St. Louis — Field Route Planner</p>
+  <div class="header-title-row" style="flex-direction:row;align-items:center;gap:10px;padding:6px 14px 4px">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAEIAgcEBQYDCf/EAFcQAAIBAwICBQcHBwcJBgYDAQABAgMEBQYRByESMUFRYQgTFCJxgaEyQlJikbHBFRYjM3KCkiRDU6Ky0dIXNFVjc5OjwvAlRFZ1lLM1N0VGZYMmNuFk/8QAHAEBAAIDAQEBAAAAAAAAAAAAAAEGBAUHAwII/8QARREBAAEDAgIFCgMFBgUFAQEAAAECAwQFESExBhITQVEiMmFxgZGhscHRBxQjFUJS4fAWM1NUYnIXQ5KiwiQ0grLx0jX/2gAMAwEAAhEDEQA/ALlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/9k=" alt="STLCityRoute" style="width:38px;height:38px;object-fit:contain;flex-shrink:0">
+    <div style="display:flex;flex-direction:column;align-items:flex-start">
+      <h1 style="font-size:1.05rem;letter-spacing:0">STLCityRoute</h1>
+      <p style="font-size:0.46rem;letter-spacing:1.5px">CITY OF ST. LOUIS</p>
+    </div>
   </div>
   <!-- Row 2: Date + action buttons -->
   <div class="header-toolbar">
@@ -700,6 +695,7 @@ header{
       <div class="date-str" id="date-str">—</div>
     </div>
     <div style="display:flex;align-items:center;gap:5px;flex:1;justify-content:flex-end">
+      <button onclick="window.open('https://patreon.com/user?u=210452278&utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_fan&utm_content=copyLink','_blank','noopener')" style="background:rgba(255,66,77,0.12);border:1px solid rgba(255,66,77,0.35);border-radius:8px;padding:5px 9px;font-family:'Syne',sans-serif;font-weight:800;font-size:0.56rem;color:#ff424d;cursor:pointer;letter-spacing:0.5px;white-space:nowrap" title="Support on Patreon">❤ PATREON</button>
       <button onclick="openCsbNav(null)" style="background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.35);border-radius:8px;padding:5px 10px;font-family:'Syne',sans-serif;font-weight:800;font-size:0.56rem;color:#e8a020;cursor:pointer;letter-spacing:0.5px;white-space:nowrap">📞 CSB</button>
       <button onclick="openPropertySearch(null)" style="background:rgba(41,128,185,0.12);border:1px solid rgba(41,128,185,0.3);border-radius:8px;padding:5px 10px;font-family:'Syne',sans-serif;font-weight:800;font-size:0.56rem;color:#1a5276;cursor:pointer;letter-spacing:0.5px;white-space:nowrap">🏠 PROP</button>
       <button onclick="openSettings()" style="background:rgba(126,200,80,0.12);border:1px solid rgba(126,200,80,0.25);border-radius:8px;width:32px;height:32px;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--lime)">⚙️</button>
@@ -714,6 +710,7 @@ header{
   <button class="tab-btn" onclick="switchTab('route')" id="tab-route"><span class="tab-icon">🛣️</span>ROUTE</button>
   <button class="tab-btn" onclick="switchTab('map')" id="tab-map"><span class="tab-icon">🗺️</span>MAP</button>
   <button class="tab-btn" onclick="switchTab('creds')" id="tab-creds"><span class="tab-icon">🪪</span>INFO</button>
+  <button class="tab-btn" onclick="switchTab('help')" id="tab-help"><span class="tab-icon">❓</span>HELP</button>
 </nav>
 
 <div id="swipe-indicator"></div>
@@ -793,25 +790,15 @@ header{
 
 <!-- ===== ROUTE SCREEN ===== -->
 <div class="screen" id="screen-route">
-  <div style="background:var(--sky);border:1px solid #c8e6c9;border-radius:12px;padding:9px 12px;margin-bottom:6px">
-    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;color:var(--forest);letter-spacing:0.5px;margin-bottom:4px">▶ START <span style="font-weight:400;color:#888;font-size:0.56rem">(GPS auto-detected)</span></div>
-    <div id="location-gps-status" style="font-size:0.58rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:4px">GPS detected on optimize</div>
-    <div style="display:flex;gap:5px;align-items:center">
-      <input type="text" id="manual-location-input" class="input-field" placeholder="Override start address" style="font-size:0.68rem;margin:0;flex:1" onkeypress="if(event.key==='Enter')setManualLocation()">
-      <button class="btn-sm btn-nav" style="padding:6px 9px;font-size:0.6rem;white-space:nowrap;flex-shrink:0" onclick="setManualLocation()">SET</button>
-      <button class="btn-sm" style="padding:6px 8px;font-size:0.6rem;background:#eee;color:#666;border:none;border-radius:8px;cursor:pointer;flex-shrink:0" onclick="clearManualLocation()">✕</button>
-    </div>
+  <div style="background:rgba(126,200,80,0.06);border:1px solid rgba(126,200,80,0.18);border-radius:10px;padding:8px 12px;margin-bottom:9px;font-size:0.58rem;color:rgba(210,225,255,0.75);font-family:'Space Mono',monospace;line-height:1.7">
+    <div id="location-gps-status" style="margin-bottom:2px">📡 GPS auto-detected on optimize</div>
+    💡 To start from a specific stop, tap the 📌 pin button on that stop before optimizing.
+    <input type="text" id="manual-location-input" style="display:none">
   </div>
-  <div style="background:rgba(255,248,236,0.6);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:9px 12px;margin-bottom:9px">
-    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;color:#7a5000;letter-spacing:0.5px;margin-bottom:4px">⏹ END <span style="font-weight:400;color:#888;font-size:0.56rem">(optional — car drop-off or office)</span></div>
-    <div id="end-location-status" style="font-size:0.58rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:4px">Not set — route ends at last stop</div>
-    <div style="display:flex;gap:5px;align-items:center">
-      <input type="text" id="end-location-input" class="input-field" placeholder="End address or landmark" style="font-size:0.68rem;margin:0;flex:1" onkeypress="if(event.key==='Enter')setEndLocation()">
-      <button class="btn-sm" style="padding:6px 9px;font-size:0.6rem;white-space:nowrap;flex-shrink:0;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.4);border-radius:8px;color:#7a5000;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700" onclick="setEndLocation()">SET</button>
-      <button class="btn-sm" style="padding:6px 8px;font-size:0.6rem;background:#eee;color:#666;border:none;border-radius:8px;cursor:pointer;flex-shrink:0" onclick="clearEndLocation()">✕</button>
-    </div>
+  <div style="display:flex;gap:6px;margin-bottom:0">
+    <button class="btn-optimize" id="btn-optimize" onclick="optimizeRoute()" style="margin-bottom:0;flex:1">⚡ OPTIMIZE ROUTE ORDER</button>
+    <button onclick="resetRouteOrder()" style="padding:12px 10px;border:1.5px solid rgba(200,100,100,0.4);border-radius:var(--radius);background:rgba(192,57,43,0.08);color:#c0392b;font-family:'Syne',sans-serif;font-weight:800;font-size:0.62rem;cursor:pointer;white-space:nowrap;flex-shrink:0" title="Reset to original add order">↺ RESET</button>
   </div>
-  <button class="btn-optimize" id="btn-optimize" onclick="optimizeRoute()">⚡ OPTIMIZE ROUTE ORDER</button>
   <div id="route-summary-wrap" style="display:none">
     <div class="route-summary">
       <div class="route-stats">
@@ -840,16 +827,28 @@ header{
   <div id="map-gps-status" style="display:none;font-size:0.62rem;color:var(--warn);font-family:'Syne',sans-serif;font-weight:700;margin-bottom:7px;text-align:center">📡 Getting location…</div>
   <div id="visual-route-map"></div>
   <div id="map-legend" style="margin-top:9px;display:flex;gap:10px;flex-wrap:wrap;font-size:0.6rem;font-family:'Syne',sans-serif;font-weight:700;color:var(--forest)">
-    <span>🔴 Service Req</span><span>🟡 Priority</span><span>🏚️ Vacancy</span><span>🟢 Done</span><span>📡 You</span>
+    <span>🔴 Service Req</span><span>🔵 Inspection</span><span>🟡 Other</span><span>📡 You</span>
   </div>
-  <!-- Map stop popup - shows when marker tapped -->
-  <div id="map-stop-popup" style="display:none;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:9px;box-shadow:var(--shadow);border-left:4px solid var(--danger)">
-    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.85rem;color:var(--forest);margin-bottom:2px" id="map-popup-addr"></div>
-    <div style="font-size:0.6rem;color:#888;font-family:'Space Mono',monospace;margin-bottom:9px" id="map-popup-meta"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px">
-      <button class="btn-sm btn-nav" onclick="mapNavToActive()">🧭 NAV</button>
-      <button class="btn-sm btn-edit" onclick="mapPropActive()" style="background:#e8f4fd;color:#1a5276">🏠 PROP</button>
-      <button class="btn-sm btn-done" onclick="mapCloseActive()" style="background:linear-gradient(135deg,var(--moss),var(--leaf));color:white">✓ CLOSE</button>
+  <!-- Map stop popup - matches route tab stop card style -->
+  <div id="map-stop-popup" style="display:none;background:var(--card);border-radius:12px;padding:11px 13px;margin-top:9px;box-shadow:var(--shadow);border-bottom:1px solid #f0f0f0">
+    <div style="display:flex;align-items:center;gap:11px">
+      <!-- Up/Down arrows -->
+      <div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0">
+        <button id="map-popup-up" onclick="mapMoveUp()" style="width:26px;height:26px;border:1.5px solid rgba(37,99,235,0.3);border-radius:6px;background:rgba(37,99,235,0.08);color:var(--moss);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">▲</button>
+        <button id="map-popup-dn" onclick="mapMoveDn()" style="width:26px;height:26px;border:1.5px solid rgba(37,99,235,0.3);border-radius:6px;background:rgba(37,99,235,0.08);color:var(--moss);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">▼</button>
+      </div>
+      <!-- Stop number circle -->
+      <div id="map-popup-num" class="route-stop-num" style="background:var(--danger)">1</div>
+      <!-- Stop info -->
+      <div style="flex:1;min-width:0">
+        <div id="map-popup-addr" style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="map-popup-meta" style="font-size:0.6rem;color:#888;margin-top:2px"></div>
+        <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
+          <button onclick="mapNavToActive()" style="flex:2;padding:6px 8px;border:none;border-radius:6px;background:var(--forest);color:var(--lime);font-family:'Syne',sans-serif;font-weight:800;font-size:0.65rem;cursor:pointer">🧭 NAV</button>
+          <button onclick="mapPropActive()" style="flex:1;padding:6px 4px;border:1.5px solid rgba(41,128,185,0.3);border-radius:6px;background:#e8f4fd;color:#1a5276;font-family:'Syne',sans-serif;font-weight:700;font-size:0.54rem;cursor:pointer">🏠</button>
+          <button onclick="mapCloseActive()" style="flex:1;padding:6px 4px;border:none;border-radius:6px;background:linear-gradient(135deg,var(--moss),var(--leaf));color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:0.54rem;cursor:pointer">✓</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -857,7 +856,7 @@ header{
 <div class="screen" id="screen-creds">
 
   <!-- ── LANDSCAPE ID THUMBNAIL ── -->
-  <div id="creds-id-card" onclick="showFullscreen('id')" style="background:linear-gradient(135deg,#1a3320,#2d5a3d);border-radius:14px;overflow:hidden;margin-bottom:6px;box-shadow:0 6px 28px rgba(26,51,32,0.4);position:relative;cursor:pointer">
+  <div id="creds-id-card" onclick="showFullscreen('id')" style="background:linear-gradient(135deg,#0d2b6b,#1a4a9c);border-radius:14px;overflow:hidden;margin-bottom:6px;box-shadow:0 6px 28px rgba(26,51,32,0.4);position:relative;cursor:pointer">
     <div id="creds-photo-wrap" style="width:100%;height:168px;background:rgba(126,200,80,0.07);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
       <img id="creds-photo" src="" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:none">
       <div id="creds-photo-placeholder" style="text-align:center;color:rgba(200,230,201,0.35);font-family:'Syne',sans-serif;font-weight:700;line-height:1.8;padding:12px">
@@ -870,7 +869,7 @@ header{
       <div>
         <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.68rem;color:var(--lime);letter-spacing:0.5px;line-height:1.2">CITY OF ST. LOUIS</div>
         <div id="creds-title-display" style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:white;line-height:1.2">FIELD INSPECTOR</div>
-        <div id="creds-sub-display" style="font-size:0.46rem;color:rgba(200,230,201,0.5);font-family:'Space Mono',monospace;margin-top:2px">Department · Division · Scope</div>
+        <div id="creds-sub-display" style="font-size:0.46rem;color:rgba(180,205,255,0.55);font-family:'Space Mono',monospace;margin-top:2px">Department · Division · Scope</div>
       </div>
       <span style="font-size:0.52rem;color:rgba(200,230,201,0.3);font-family:'Syne',sans-serif;font-weight:700">TAP TO SHOW ›</span>
     </div>
@@ -978,6 +977,100 @@ header{
     </div>
     <input type="file" id="docs-file-input" accept="image/*" multiple style="display:none" onchange="handleDocsUpload(event)">
     <div id="docs-thumb-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
+<!-- ===== HELP SCREEN ===== -->
+<div class="screen" id="screen-help">
+  <div style="padding:4px 2px 60px">
+    <div style="text-align:center;padding:10px 0 18px">
+      <div style="font-size:2rem;margin-bottom:6px">❓</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--lime)">STLCityRoute</div>
+      <div style="font-size:0.56rem;color:rgba(180,205,255,0.55);font-family:'Space Mono',monospace;letter-spacing:1px">CITY OF ST. LOUIS — USER GUIDE</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">🗺️ WHAT THIS APP DOES</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">STLCityRoute is a mobile route planner for City of St. Louis employees who visit multiple addresses in a single shift. Build a stop list, optimize the order to minimize driving, track completions, and keep reference materials in your pocket.<br><br>Works offline once loaded. No login. All data stays on your device.</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">📋 STOPS TAB</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        <b>Single stop:</b> Type an address — live suggestions appear after 3 characters. Tap a suggestion to add it verified with GPS coordinates. If no suggestion appears, tap ADD STOP to add unverified (⚠).<br><br>
+        <b>Batch import:</b><br>
+        📷 PHOTO — Requires Anthropic API key in ⚙️ Settings. AI reads the photo and extracts addresses. Without a key, on-screen instructions guide you to use Google Lens (Android) or iOS Live Text to copy text from the photo, then paste it.<br>
+        📋 PASTE — Paste a list (one address per line), tap EXTRACT ADDRESSES.<br>
+        📊 SPREADSHEET — Upload a CSV or Excel file.<br>
+        🎤 VOICE — Tap mic, speak addresses one at a time, tap ⏹ when done, tap ADD ALL.<br><br>
+        <b>Duplicate detection:</b> "Blvd" and "Boulevard" are treated as identical. If a duplicate is found you can combine or keep both.<br><br>
+        <b>Stop actions:</b> 🧭 NAV opens turn-by-turn navigation. 🏠 PROP copies the address and opens City property search. ✓ CLOSE marks it done.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">🛣️ ROUTE TAB</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        <b>⚡ Optimize:</b> Pings your GPS fresh every time, geocodes any stops missing coordinates, then builds the most efficient route using a nearest-neighbor algorithm followed by a 2-opt improvement pass. After optimizing, the map updates automatically with your GPS position — no need to tap GPS again.<br><br>
+        <b>How the algorithm works:</b> Starting from your GPS location (or pinned stop), it always drives to the closest unvisited stop next. A 2-opt pass then checks every pair of stops and keeps any swap that reduces total distance. This eliminates most backtracking and cross-paths in under a second for typical field lists of 10–30 stops.<br><br>
+        <b>📌 Pin button:</b> Tap to lock a stop as position 1 for the next optimize. The algorithm starts from that stop and works outward by distance. Tap again to unpin. Use this when you know which end of your route to start from — for example, pinning the southernmost stop before optimizing will build the route heading north.<br><br>
+        <b>▲▼ buttons:</b> Move any stop up or down one position. Useful for minor adjustments after optimizing. The map refreshes automatically after each move.<br><br>
+        <b>↺ RESET:</b> Clears any optimized or manually adjusted ordering and restores stops to the original sequence you added them. Use this if you want to start fresh before re-optimizing.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">🗺️ MAP TAB</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        Shows all pending stops as numbered colored circles connected by a blue route line. Completed stops are not shown. Tap any circle to see the stop address and access NAV, PROP, MOVE (position picker), and ✓ CLOSE.<br><br>
+        <b>Auto-refresh:</b> Any time you add, close, or delete a stop from any tab, the map is flagged stale. Switching to the map tab triggers an automatic refresh. If you return within 5 minutes the cached GPS position is reused — no extra ping needed.<br><br>
+        <b>📡 GPS button:</b> Pings your current location AND refreshes the full map in one tap.<br><br>
+        <b>MOVE button (in popup):</b> Opens a position picker grid — tap any number to move the selected stop to that position in the route.<br><br>
+        <b>Stop colors:</b> Red = Service Request · Blue = Inspection · Orange = other types · Blue dot = your location.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">🪪 INFO TAB</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        <b>ID Card:</b> Tap to view full-screen. Upload photo and set your name/title via ⚙️ Customize.<br>
+        <b>Questions &amp; Follow-Up:</b> Department contacts and CSB QR code.<br>
+        <b>Roles &amp; Authority:</b> Role description, enforcement reference, and ordinance text — all editable.<br>
+        <b>Reference Documents:</b> Store photos of permits, maps, or procedure sheets.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">📞 CSB &amp; 🏠 PROP</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        <b>📞 CSB:</b> Opens Citizens Service Bureau navigator. Select category, copy description, then CALL 311 or REPORT ONLINE.<br><br>
+        <b>🏠 PROP:</b> Copies the street address to clipboard and opens the City property search. Paste the address to look up owner, parcel, ward, and other property data.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">💡 TIPS</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        • <b>Start your day:</b> Import your list → ⚡ Optimize → check map → go.<br>
+        • <b>GPS not working:</b> GPS requires HTTPS. Open the app from your github.io URL and tap ⚙️ → Add to Home Screen. GPS works every time after that.<br>
+        • <b>Offline use:</b> Once installed as a PWA, the app works without cell service. Address verification and map tiles need a connection.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--lime);margin-bottom:8px">⚙️ SETTINGS</div>
+      <div style="font-size:0.63rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.9">
+        <b>Anthropic API Key:</b> Required for photo scanning. Get a free key at console.anthropic.com.<br><br>
+        <b>App Install &amp; GPS:</b> Install to home screen from your GitHub Pages URL for full GPS and offline use.
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(126,200,80,0.2);border-radius:12px;padding:14px;margin-bottom:10px;text-align:center">
+      <div style="font-size:0.72rem;color:rgba(220,240,222,0.85);font-family:'Space Mono',monospace;line-height:1.8">Having problems? Take a deep breath, remember that I'm just a random city employee who maintains this app in his free time for free, then contact me at</div>
+      <a href="mailto:stlcityroute@gmail.com" style="display:inline-block;margin-top:8px;font-family:'Syne',sans-serif;font-weight:800;font-size:0.75rem;color:var(--lime);text-decoration:none;letter-spacing:0.5px">stlcityroute@gmail.com</a>
+    </div>
+
+    <div style="text-align:center;padding:10px 0;font-size:0.52rem;color:rgba(180,205,255,0.3);font-family:'Space Mono',monospace">STLCityRoute · City of St. Louis · v%%VERSION%%</div>
   </div>
 </div>
 
@@ -1098,10 +1191,18 @@ function escHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
 // Save stops to localStorage
-function saveStops(){localStorage.setItem('inspector-stops',JSON.stringify(stops));}
-
-// Save route order to localStorage
-function saveRouteOrder(){localStorage.setItem('inspector-route-order',JSON.stringify(routeOrder));}
+function saveStops(){
+  try {
+    localStorage.setItem('inspector-data', JSON.stringify({ stops, routeOrder }));
+  } catch(e) {
+    console.warn('saveStops failed:', e);
+    // Notify user — silent failure means data loss on app close
+    if (typeof showToast === 'function') {
+      showToast('⚠ Storage full — stop data may not be saved. Clear completed stops to free space.');
+    }
+  }
+}
+function saveRouteOrder(){ saveStops(); }
 
 // Stage pill for caseload display
 const STAGES = {
@@ -1132,7 +1233,7 @@ function switchTab(name) {
   if (name === 'map') {
     setTimeout(async () => {
       if (window._routeMap) window._routeMap.invalidateSize();
-      if (_mapNeedsRefresh) {
+      if (_mapNeedsRefresh && !_mapRefreshInProgress) {
         _mapNeedsRefresh = false;
         await refreshRouteMap();
       } else {
@@ -1283,13 +1384,26 @@ function applyCaseloadFlagsToStop() {}
 // ============================================================
 // STATE
 // ============================================================
-let stops = JSON.parse(localStorage.getItem('inspector-stops') || '[]');
-let routeOrder = JSON.parse(localStorage.getItem('inspector-route-order') || '[]');
+// Load from atomic key first (new), fall back to legacy separate keys
+let _savedData = null;
+try { _savedData = JSON.parse(localStorage.getItem('inspector-data') || 'null'); } catch(e) {}
+// Legacy fallback with try/catch — corrupt data returns safe empty values
+let stops = [];
+let routeOrder = [];
+if (_savedData) {
+  stops      = Array.isArray(_savedData.stops)      ? _savedData.stops      : [];
+  routeOrder = Array.isArray(_savedData.routeOrder) ? _savedData.routeOrder : [];
+} else {
+  try { stops      = JSON.parse(localStorage.getItem('inspector-stops')       || '[]'); } catch(e) { stops = []; }
+  try { routeOrder = JSON.parse(localStorage.getItem('inspector-route-order') || '[]'); } catch(e) { routeOrder = []; }
+}
 let scannedAddresses = [];
 
-// Location
-let manualOrigin = JSON.parse(localStorage.getItem('inspector-manual-origin') || 'null');
-let endLocation   = JSON.parse(localStorage.getItem('inspector-end-location')    || 'null');
+// Location — safe parse, null on any error
+let manualOrigin = null;
+let endLocation  = null;
+try { manualOrigin = JSON.parse(localStorage.getItem('inspector-manual-origin') || 'null'); } catch(e) {}
+try { endLocation  = JSON.parse(localStorage.getItem('inspector-end-location')  || 'null'); } catch(e) {}
 let pinnedStartId = localStorage.getItem('inspector-pinned-start') || null;
 let cachedRouteGeometry = null;
 let _mapNeedsRefresh = false; // set whenever route changes; cleared when map tab opens
@@ -1319,6 +1433,18 @@ function markRouteChanged() {
 // INIT
 // ============================================================
 function init() {
+  try {
+    _initBody();
+  } catch(e) {
+    console.error('[init] Fatal error:', e);
+    // Surface a visible error so the user knows something went wrong
+    const banner = document.createElement('div');
+    banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:white;padding:14px 16px;font-family:monospace;font-size:0.75rem;line-height:1.5';
+    banner.innerHTML = '⚠ App failed to load: ' + e.message + '<br>Try clearing site data in browser settings, then reload.';
+    document.body.prepend(banner);
+  }
+}
+function _initBody() {
   const now = new Date();
   const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
   document.getElementById('day-name').textContent = days[now.getDay()];
@@ -1810,16 +1936,26 @@ function commitStop(stop) {
   stops.push(stop);
   if (routeOrder.length > 0) routeOrder.push(stop.id);
   saveStops();
-  // Remember the type for next add
   localStorage.setItem('last-stop-type', stop.type);
   clearAddressInputs();
-  // Restore last-used type on the selector
   const sel = document.getElementById('type-select');
   if (sel) sel.value = stop.type;
   renderStops();
   renderRoute();
   markRouteChanged();
   showToast('Stop added ✓' + (stop.verified === false ? ' (unverified)' : ''));
+
+  // Background-geocode stops that arrived without coordinates (paste/scan/voice)
+  // so Optimize doesn't need to batch-geocode them later
+  if (!stop.lat) {
+    setTimeout(async () => {
+      const c = await geocodeAddress(stop.fullAddress || stop.address + ', St. Louis, MO');
+      if (c) {
+        const s = stops.find(x => x.id === stop.id);
+        if (s && !s.lat) { s.lat = c.lat; s.lng = c.lng; saveStops(); }
+      }
+    }, 500); // small delay to avoid hammering Nominatim during bulk imports
+  }
 }
 
 // ============================================================
@@ -2553,15 +2689,24 @@ function renderStops() {
 // ============================================================
 // ROUTE OPTIMIZATION
 // ============================================================
-let haversineCache = {};
+// LRU haversine cache — 2000 entries, evict oldest 500 when full
+const _havCache = new Map();
 function haversineKm(lat1,lon1,lat2,lon2) {
-  const key = [lat1,lon1,lat2,lon2].join(',');
-  if (haversineCache[key]) return haversineCache[key];
-  // Cap cache size to prevent unbounded memory growth on long sessions
-  if (Object.keys(haversineCache).length > 500) haversineCache = {};
+  const key = lat1+','+lon1+','+lat2+','+lon2;
+  if (_havCache.has(key)) {
+    // Move to end (most recently used)
+    const v = _havCache.get(key); _havCache.delete(key); _havCache.set(key, v); return v;
+  }
+  if (_havCache.size >= 2000) {
+    // Evict oldest 500 entries
+    let n = 0; for (const k of _havCache.keys()) { if (n++ >= 500) break; _havCache.delete(k); }
+  }
+  const haversineCache = _havCache; // keep old references working
   const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
   const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-  return haversineCache[key] = R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  const result = R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  _havCache.set(key, result);
+  return result;
 }
 
 async function getLocation() {
@@ -2802,8 +2947,6 @@ async function optimizeRoute() {
   btn.textContent = '⚡ OPTIMIZE ROUTE ORDER'; btn.disabled = false;
 }
 
-// ── drag-to-reorder state ─────────────────────────────────────
-let _dragSrcIdx = null;
 
 function renderRoute() {
   const list = document.getElementById('route-list');
@@ -2844,8 +2987,9 @@ function renderRoute() {
     row.dataset.id  = s.id;
 
     row.innerHTML = `
-      <div class="drag-handle" title="Drag to reorder">
-        <span></span><span></span><span></span>
+      <div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0">
+        <button data-action="up" data-idx="${i}" style="width:26px;height:26px;border:1.5px solid rgba(126,200,80,0.3);border-radius:6px;background:rgba(126,200,80,0.08);color:var(--moss);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0${i===0?';opacity:0.25;pointer-events:none':''}" ${i===0?'disabled':''}>▲</button>
+        <button data-action="dn" data-idx="${i}" style="width:26px;height:26px;border:1.5px solid rgba(126,200,80,0.3);border-radius:6px;background:rgba(126,200,80,0.08);color:var(--moss);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0${i===pending.length-1?';opacity:0.25;pointer-events:none':''}" ${i===pending.length-1?'disabled':''}>▼</button>
       </div>
       <div class="route-stop-num" style="background:${typeColor(s)}">${i+1}</div>
       <div class="route-stop-info" style="flex:1;min-width:0">
@@ -2858,59 +3002,6 @@ function renderRoute() {
           <button data-action="close" data-id="${s.id}" style="padding:4px 8px;border:none;border-radius:6px;background:linear-gradient(135deg,var(--moss),var(--leaf));color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:0.56rem;cursor:pointer">✓ CLOSE</button>
         </div>
       </div>`;
-
-    // ── Desktop drag-and-drop ──────────────────────────────────
-    row.draggable = true;
-    row.addEventListener('dragstart', e => {
-      _dragSrcIdx = i;
-      row.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-    });
-    row.addEventListener('dragend', () => row.classList.remove('dragging'));
-    row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('drag-over'); });
-    row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
-    row.addEventListener('drop', e => {
-      e.preventDefault();
-      row.classList.remove('drag-over');
-      if (_dragSrcIdx !== null && _dragSrcIdx !== i) {
-        routeReorder(_dragSrcIdx, i);
-      }
-      _dragSrcIdx = null;
-    });
-
-    // ── Touch drag (mobile) ────────────────────────────────────
-    const handle = row.querySelector('.drag-handle');
-    let touchStartY = 0, touchStartIdx = 0;
-    handle.addEventListener('touchstart', e => {
-      touchStartY   = e.touches[0].clientY;
-      touchStartIdx = i;
-      row.classList.add('dragging');
-      e.preventDefault(); // stop scroll
-    }, { passive: false });
-
-    handle.addEventListener('touchmove', e => {
-      e.preventDefault();
-      const dy      = e.touches[0].clientY - touchStartY;
-      const rowH    = row.offsetHeight || 80;
-      const steps   = Math.round(dy / rowH);
-      const newIdx  = Math.max(0, Math.min(pending.length - 1, touchStartIdx + steps));
-      // Highlight target row
-      card.querySelectorAll('.route-stop').forEach((r2, ri) => {
-        r2.classList.toggle('drag-over', ri === newIdx && newIdx !== touchStartIdx);
-      });
-    }, { passive: false });
-
-    handle.addEventListener('touchend', e => {
-      row.classList.remove('dragging');
-      card.querySelectorAll('.route-stop').forEach(r2 => r2.classList.remove('drag-over'));
-      const dy     = e.changedTouches[0].clientY - touchStartY;
-      const rowH   = row.offsetHeight || 80;
-      const steps  = Math.round(dy / rowH);
-      const newIdx = Math.max(0, Math.min(pending.length - 1, touchStartIdx + steps));
-      if (steps !== 0 && newIdx !== touchStartIdx) {
-        routeReorder(touchStartIdx, newIdx);
-      }
-    }, { passive: false });
 
     card.appendChild(row);
 
@@ -2934,10 +3025,23 @@ function renderRoute() {
     if (action === 'prop')  openPropertySearch(btn.dataset.full);
     if (action === 'close') openCloseModal(Number(btn.dataset.id));
     if (action === 'pin')   togglePinnedStart(Number(btn.dataset.id));
+    if (action === 'up')  { const idx=Number(btn.dataset.idx); if(idx>0) routeReorder(idx, idx-1); }
+    if (action === 'dn')  { const idx=Number(btn.dataset.idx); const pending=routeOrder.length>0?routeOrder.map(id=>stops.find(s=>s.id===id&&!s.done)).filter(Boolean):stops.filter(s=>!s.done); if(idx<pending.length-1) routeReorder(idx, idx+1); }
   });
 }
 
 // Move a stop from fromIdx to toIdx, save, and re-render
+function resetRouteOrder() {
+  routeOrder = stops.filter(s => !s.done).map(s => s.id);
+  pinnedStartId = null;
+  localStorage.removeItem('inspector-pinned-start');
+  saveStops();
+  renderRoute();
+  markRouteChanged();
+  showToast('Route order reset');
+}
+
+
 function routeReorder(fromIdx, toIdx) {
   // Build current pending order
   const pending = routeOrder.length > 0
@@ -3124,7 +3228,11 @@ async function pingGPSOnMap() {
 // ============================================================
 let activeMapStopId = null;
 
+let _mapRefreshInProgress = false;
 async function refreshRouteMap() {
+  if (_mapRefreshInProgress) return; // prevent concurrent refreshes
+  _mapRefreshInProgress = true;
+  try {
   initRouteMap();
   routeMapMarkers.forEach(m=>routeMap.removeLayer(m)); routeMapMarkers=[];
   if (routeMapPolyline) { routeMap.removeLayer(routeMapPolyline); routeMapPolyline=null; }
@@ -3150,7 +3258,7 @@ async function refreshRouteMap() {
 
   withCoords.forEach((s,i) => {
     if (s.done) return; // completed stops not shown on map
-    const color = s.type==='service_request'?'#c0392b':s.type==='vacancy_inspection'?'#2980b9':'#e8a020';
+    const color = s.type==='service_request'?'#c0392b':s.type==='inspection'?'#2563eb':'#e8a020';
     const label = String(i+1);
     const icon = L.divIcon({className:'',html:`<div style="background:${color};color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-size:0.72rem;font-weight:700;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.4);cursor:pointer">${label}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
     const marker = L.marker([s.lat,s.lng],{icon}).addTo(routeMap);
@@ -3163,19 +3271,64 @@ async function refreshRouteMap() {
   if (geometry&&geometry.length>1) routeMapPolyline=L.polyline(geometry,{color:'#2980b9',weight:4,opacity:0.85}).addTo(routeMap);
   routeMap.fitBounds(L.latLngBounds(bounds).pad(0.12));
   showToast(`${withCoords.length} stops plotted`);
+  } catch(e) { console.error('refreshRouteMap failed:', e); }
+  finally { _mapRefreshInProgress = false; }
+}
+
+function _getMapPending() {
+  return routeOrder.length > 0
+    ? routeOrder.map(id => stops.find(s => s.id===id && !s.done)).filter(Boolean)
+    : stops.filter(s => !s.done);
 }
 
 function showMapStopPopup(id) {
   const s = stops.find(x => x.id===id);
   if (!s) return;
   activeMapStopId = id;
-  const typeLabel = s.type==='service_request'?'📋 Service Request':s.type==='vacancy_inspection'?'🏚️ Vacancy':'🎯 Priority List';
+
+  const pending = _getMapPending();
+  const idx = pending.findIndex(x => x.id===id);
+  const total = pending.length;
+
+  const typeLabel = s.type==='service_request'?'📋 Service Req':s.type==='inspection'?'🔵 Inspection':'🎯 Other';
+  const color = s.type==='service_request'?'#c0392b':s.type==='inspection'?'#2563eb':'#e8a020';
+
   document.getElementById('map-popup-addr').textContent = s.address;
-  document.getElementById('map-popup-meta').textContent = typeLabel + (s.done?' · ✅ Done':'') + (s.notes?' · '+s.notes:'');
+  document.getElementById('map-popup-meta').textContent = typeLabel + (s.notes?' · '+s.notes:'');
+  document.getElementById('map-popup-num').textContent = idx >= 0 ? String(idx+1) : '?';
+  document.getElementById('map-popup-num').style.background = color;
+
+  // Dim up/down at boundaries
+  const upBtn = document.getElementById('map-popup-up');
+  const dnBtn = document.getElementById('map-popup-dn');
+  if (upBtn) { upBtn.style.opacity = idx<=0?'0.25':'1'; upBtn.style.pointerEvents = idx<=0?'none':'auto'; }
+  if (dnBtn) { dnBtn.style.opacity = idx>=total-1?'0.25':'1'; dnBtn.style.pointerEvents = idx>=total-1?'none':'auto'; }
+
   const popup = document.getElementById('map-stop-popup');
-  popup.style.display='block';
-  popup.style.borderLeftColor = s.done?'#27ae60':s.type==='service_request'?'#c0392b':s.type==='vacancy_inspection'?'#2980b9':'#e8a020';
-  popup.scrollIntoView({behavior:'smooth',block:'nearest'});
+  popup.style.display = 'block';
+  popup.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function mapMoveUp() {
+  if (!activeMapStopId) return;
+  const pending = _getMapPending();
+  const idx = pending.findIndex(s => s.id===activeMapStopId);
+  if (idx > 0) {
+    routeReorder(idx, idx-1);
+    showMapStopPopup(activeMapStopId); // refresh position display
+    setTimeout(() => { try { refreshRouteMap(); } catch(e) {} }, 150);
+  }
+}
+
+function mapMoveDn() {
+  if (!activeMapStopId) return;
+  const pending = _getMapPending();
+  const idx = pending.findIndex(s => s.id===activeMapStopId);
+  if (idx < pending.length-1) {
+    routeReorder(idx, idx+1);
+    showMapStopPopup(activeMapStopId);
+    setTimeout(() => { try { refreshRouteMap(); } catch(e) {} }, 150);
+  }
 }
 
 function mapNavToActive() {
@@ -3203,7 +3356,7 @@ function mapCloseActive() {
 function detectScanCapability() {
   const isIOS     = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isAndroid = /android/i.test(navigator.userAgent);
-  const hasApiKey = !!(localStorage.getItem('anthropic-api-key') || '').startsWith('sk-');
+  const hasApiKey = !!(localStorage.getItem('anthropic-api-key-enc') || localStorage.getItem('anthropic-api-key'));
   const hasTextDetector = 'TextDetector' in window;
   return { isIOS, isAndroid, hasApiKey, hasTextDetector };
 }
@@ -3598,7 +3751,7 @@ async function handleScanImage(event) {
   resultsPanel.style.display = 'none';
   btn.classList.add('scanning'); btn.textContent = '⏳';
 
-  const apiKey = localStorage.getItem('anthropic-api-key') || '';
+  const apiKey = await getApiKey();
 
   try {
     let addresses = [];
@@ -3625,7 +3778,7 @@ async function handleScanImage(event) {
           'anthropic-dangerous-direct-browser-access': 'true',
         },
         body: JSON.stringify({
-          model:      'claude-opus-4-5',
+          model:      'claude-haiku-4-5-20251001', // haiku: fast + cheap for address extraction
           max_tokens: 1024,
           messages: [{
             role: 'user',
@@ -3969,36 +4122,119 @@ function closeSettings() {
   _pinEntry = '';
 }
 
+// ============================================================
+// API KEY ENCRYPTION — AES-GCM via Web Crypto API
+// Key is encrypted with a user PIN; only the encrypted blob
+// is stored in localStorage. The PIN lives in sessionStorage
+// (cleared when the tab closes). Raw key never touches disk.
+// ============================================================
+async function _deriveKey(pin) {
+  const enc   = new TextEncoder();
+  const base  = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+  const salt  = enc.encode('stlcityroute-salt-v1'); // static salt — PIN is the secret
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt, iterations:100000, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']
+  );
+}
+
+async function _encryptKey(plaintext, pin) {
+  const iv  = crypto.getRandomValues(new Uint8Array(12));
+  const key = await _deriveKey(pin);
+  const enc = new TextEncoder();
+  const ct  = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, enc.encode(plaintext));
+  // Store iv + ciphertext as base64
+  const combined = new Uint8Array(iv.length + ct.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(ct), iv.length);
+  return btoa(String.fromCharCode(...combined));
+}
+
+async function _decryptKey(b64, pin) {
+  try {
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const iv    = bytes.slice(0, 12);
+    const ct    = bytes.slice(12);
+    const key   = await _deriveKey(pin);
+    const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct);
+    return new TextDecoder().decode(plain);
+  } catch(e) { return null; }
+}
+
+// Returns the decrypted API key, or null if not set / wrong PIN
+async function getApiKey() {
+  // Check session cache first (PIN entered this session)
+  const session = sessionStorage.getItem('api-key-session');
+  if (session) return session;
+
+  const blob = localStorage.getItem('anthropic-api-key-enc');
+  if (!blob) {
+    // Legacy plain-text fallback (migrate on next save)
+    return localStorage.getItem('anthropic-api-key') || null;
+  }
+
+  // Need PIN to decrypt
+  const pin = await _promptForPin();
+  if (!pin) return null;
+  const decrypted = await _decryptKey(blob, pin);
+  if (!decrypted) { showToast('❌ Wrong PIN — key not unlocked'); return null; }
+  sessionStorage.setItem('api-key-session', decrypted);
+  return decrypted;
+}
+
+function _promptForPin() {
+  return new Promise(resolve => {
+    const pin = prompt('Enter your API key PIN to unlock photo scanning:');
+    resolve(pin || null);
+  });
+}
+
 function _openSettingsPanel() {
-  // Anthropic API key
-  const key = localStorage.getItem('anthropic-api-key') || '';
+  const hasEnc    = !!localStorage.getItem('anthropic-api-key-enc');
+  const hasLegacy = !!localStorage.getItem('anthropic-api-key');
+  const hasSession = !!sessionStorage.getItem('api-key-session');
   const keyDisplay = document.getElementById('settings-key-display');
   const keyInput   = document.getElementById('settings-key-input');
-  if (keyDisplay) keyDisplay.textContent = key
-    ? key.slice(0,8) + '••••' + key.slice(-4) + ' ✓ Saved — photo scan enabled'
-    : 'Not set — photo scan unavailable';
-  if (keyInput) keyInput.value = '';
-  // Inspector ID
-  const inspDisplay = document.getElementById('settings-inspector-display');
-  const inspInput   = document.getElementById('settings-inspector-input');
-  if (inspDisplay) inspDisplay.textContent = getInspectorId() || 'Not set';
-  if (inspInput)   inspInput.value = '';
+  const pinInput   = document.getElementById('settings-key-pin');
+  if (keyDisplay) {
+    if (hasEnc)    keyDisplay.textContent = hasSession
+      ? '🔓 Key loaded this session — photo scan enabled'
+      : '🔒 Encrypted key stored — enter PIN to unlock';
+    else if (hasLegacy) keyDisplay.textContent = '⚠ Key stored unencrypted — re-save with a PIN';
+    else           keyDisplay.textContent = 'Not set — photo scan unavailable';
+  }
+  if (keyInput)  keyInput.value  = '';
+  if (pinInput)  pinInput.value  = '';
   updateSettingsInstallStatus();
 }
 
-function saveSettingsKey() {
+async function saveSettingsKey() {
   const val = (document.getElementById('settings-key-input')?.value || '').trim();
-  if (!val) { showToast('Enter a key first'); return; }
+  const pin = (document.getElementById('settings-key-pin')?.value  || '').trim();
+  if (!val) { showToast('Enter your API key first'); return; }
   if (!val.startsWith('sk-')) { showToast('Key must start with sk-'); return; }
-  localStorage.setItem('anthropic-api-key', val);
-  _openSettingsPanel();
-  showToast('API key saved ✓');
+  if (pin.length < 4) { showToast('PIN must be at least 4 characters'); return; }
+
+  try {
+    const blob = await _encryptKey(val, pin);
+    localStorage.setItem('anthropic-api-key-enc', blob);
+    localStorage.removeItem('anthropic-api-key'); // remove legacy plain-text
+    sessionStorage.setItem('api-key-session', val); // cache for this session
+    _openSettingsPanel();
+    showToast('🔒 API key encrypted and saved ✓');
+  } catch(e) {
+    showToast('Encryption failed: ' + e.message);
+  }
 }
 
 function clearSettingsKey() {
+  localStorage.removeItem('anthropic-api-key-enc');
   localStorage.removeItem('anthropic-api-key');
+  sessionStorage.removeItem('api-key-session');
   const inp = document.getElementById('settings-key-input');
+  const pin = document.getElementById('settings-key-pin');
   if (inp) inp.value = '';
+  if (pin) pin.value = '';
   _openSettingsPanel();
   showToast('API key cleared');
 }
@@ -4055,7 +4291,7 @@ function _copyToClipboard(text) {
 
 // SWIPE NAVIGATION
 // ============================================================
-const TAB_ORDER = ['stops', 'route', 'map', 'creds'];
+const TAB_ORDER = ['stops', 'route', 'map', 'creds', 'help'];
 let currentTabIndex = 0;
 
 // ============================================================
@@ -4084,6 +4320,145 @@ const STL_DEPARTMENTS = [
   { id:'publicservice', name:'Board of Public Service', phone:'(314) 622-4800', address:'1200 Market St., St. Louis, MO 63103', url:'https://www.stlouis-mo.gov/government/departments/public-service/' },
 ];
 
+const CITY_JOBS = [
+  {
+    id:'weed_inspector',
+    label:'Nuisance Inspector — Weed Control (Forestry)',
+    whoami:'I am a duly authorized Nuisance Inspector for the City of St. Louis Forestry Division, Weed Control Section, Department of Parks, Recreation & Forestry.',
+    authority:'▸ Enter & inspect any private property at reasonable times\n▸ Issue written notices of violation\n▸ Order abatement by City crews/contractors on non-compliance\n▸ Assess costs as a lien against the property\n▸ Civil penalties $100–$500/day · chronic $250–$1,000/day',
+    enforce:'▸ Grass/weeds/brush over 7 inches in height\n▸ Fire hazard vegetation\n▸ Rodent/vermin harborage vegetation\n▸ Conditions detrimental to neighboring property or public health\n▸ Entire parcel including setbacks & right-of-way',
+    exempt:'▸ Trees & woody shrubs — City Arborists jurisdiction\n▸ Actively maintained cultivated gardens\n▸ Native/naturalized plantings — Commissioner discretion\n▸ City/government-owned property',
+    summary:[{heading:'VIOLATION TRIGGERS',body:'▸ Grass/weeds >7 inches\n▸ Fire hazard · Rodent harborage\n▸ Detrimental to neighbors/public health\n▸ Entire parcel including ROW & easements'},{heading:'EXEMPT — NOT YOUR CALL',body:'▸ Trees & woody shrubs → arborist\n▸ Active cultivated gardens\n▸ Native plantings — your discretion\n▸ Government-owned property'},{heading:'NOTICE & TIMELINE',body:'▸ Written notice required — describe violation, deadline\n▸ Minimum 10 days to comply\n▸ Serve by: mail, personal delivery, or post on property'},{heading:'CITY ABATEMENT',body:'▸ Non-compliance → City cuts, bills owner\n▸ Costs become a property lien\n▸ Due 30 days from bill, else added to tax bill'},{heading:'CHRONIC + PENALTIES',body:'▸ Chronic = 2+ abatements OR 2+ failed notices in 12 months\n▸ Standard: $100–$500/day/violation\n▸ Chronic: $250–$1,000/day/violation\n▸ Each day after deadline = separate violation'},{heading:'APPEALS',body:'▸ Owner: 10 days to appeal to Board of Public Service\n▸ Appeal does NOT stay compliance — Board must grant stay'},{heading:'⚡ FIELD DECISION FLOW',body:'Inspect → Violation? → Issue notice · 10-day min\nReinspect (day 10–17) → Still bad? → Cut list + letter\nLetter sent → 30-day FU clock starts\n30-day FU fail → Fine #1 · 60-day clock\n60-day FU fail → Fine #2 → Chronic threshold\n2nd abatement/fail in 12 mo → CHRONIC · enhanced daily fines\nAppeal filed? → Enforce UNLESS Board grants stay'}],
+    ord_header:'ORDINANCE NO. 72059 — Nuisance Vegetation',
+    ord_body:'City of St. Louis, Missouri — Nuisance Vegetation (Weed Control)\n\nSECTION 1 — DEFINITIONS\n\nCommissioner means the Commissioner of Forestry of the City of St. Louis, or his or her designee.\n\nNuisance vegetation means weeds, grasses, brush, or other vegetation growing upon any privately-owned lot, tract, or parcel of land within the City that:\n(a) exceeds seven (7) inches in height; or\n(b) constitutes a fire hazard; or\n(c) provides harborage for rodents, vermin, or other pests; or\n(d) creates a condition detrimental to neighboring property or to public health, safety, or welfare.\n\nOwner means any person, firm, corporation, or other entity having a legal or equitable interest in real property.\n\nSECTION 2 — PROHIBITED CONDITIONS\n\nNo owner or occupant of any privately-owned lot, tract, or parcel within the City shall permit nuisance vegetation to exist, grow, or remain upon such property. This prohibition applies to:\n(a) The entire lot, tract, or parcel, including any setback, easement, or right-of-way area abutting the property line;\n(b) Vacant lots and unimproved land;\n(c) Property adjacent to an occupied or unoccupied building or structure.\n\nSECTION 3 — EXEMPTIONS\n\nThe following are exempt:\n(a) Trees and woody shrubs under the jurisdiction of the City Forestry Division\'s Tree Section;\n(b) Cultivated gardens, including vegetable and ornamental flower beds, actively maintained and not constituting a nuisance;\n(c) Native plant gardens or naturalized areas, maintained so as not to create nuisance conditions, subject to the Commissioner\'s determination;\n(d) Property owned or controlled by the City of St. Louis or any other governmental entity.\n\nSECTION 4 — INSPECTION AND NOTICE\n\n4.1 Inspection Authority. The Commissioner or any duly authorized inspector may enter and inspect any privately-owned property at reasonable times.\n\n4.2 Written Notice. Upon finding a violation, the Commissioner shall issue written notice to the owner:\n(a) Describing the violation and identifying the property;\n(b) Stating the required corrective action;\n(c) Specifying a compliance period of not less than ten (10) days;\n(d) Stating consequences of non-compliance.\n\n4.3 Service of Notice. Notice may be served by personal delivery, first-class mail, or posting conspicuously on the property.\n\nSECTION 5 — OWNER\'S DUTY TO COMPLY\n\nUpon receipt of notice, the owner shall within the specified period:\n(a) Cut, remove, or otherwise eliminate all nuisance vegetation; and\n(b) Take such other corrective action as the Commissioner specifies.\n\nSECTION 6 — CITY ABATEMENT\n\n6.1 Authority to Abate. If the owner fails to comply, the Commissioner may cause the nuisance to be abated by City employees or contractor.\n\n6.2 Cost Recovery. Costs incurred by the City, including administrative costs, shall be assessed against the property as a lien collected in the same manner as City real estate taxes.\n\n6.3 Billing. Payment is due within thirty (30) days. Unpaid amounts shall be certified to the City Collector for inclusion on the next tax bill.\n\nSECTION 7 — CHRONIC VIOLATORS\n\n7.1 A property is a chronic violator when:\n(a) Nuisance vegetation has been abated by the City two (2) or more times within any twelve (12) month period; or\n(b) The owner has failed to comply with two (2) or more notices within any twelve (12) month period.\n\n7.2 Enhanced Enforcement may include reduced compliance periods, enhanced penalties, referral to other City departments, or injunctive relief.\n\nSECTION 8 — PENALTIES\n\n8.1 Civil Penalty: $100–$500 per violation per day after the compliance period expires. Each day is a separate violation.\n\n8.2 Chronic Violator Penalty: $250–$1,000 per day per violation.\n\n8.3 Penalties may be collected as a lien against the property.\n\nSECTION 9 — APPEALS\n\nAny owner may appeal to the Board of Public Service within ten (10) days. Filing an appeal does not stay the obligation to comply unless the Board specifically grants a stay.\n\nSECTION 10 — ENFORCEMENT\n\nThe Commissioner may seek assistance of the City Counselor\'s office, the Building Division, or other City agencies.\n\nNote: This is a working reference. For the official certified text, consult the City of St. Louis City Clerk or stlouis-mo.gov.'
+  },
+  {
+    id:'building_inspector',
+    label:'Building Inspector — Building Division (SLDC)',
+    whoami:'I am a duly authorized Building Inspector for the City of St. Louis Building Division, St. Louis Development Corporation, enforcing the International Building Code and City of St. Louis building ordinances.',
+    authority:'▸ Enter & inspect any structure at reasonable times with consent or warrant\n▸ Issue stop-work orders and notices of violation\n▸ Order vacating of unsafe structures\n▸ Revoke or deny building permits\n▸ Assess civil penalties and refer for prosecution',
+    enforce:'▸ Structural integrity and unsafe building conditions\n▸ Unpermitted construction, demolition, or renovation\n▸ Electrical, plumbing, and mechanical code violations\n▸ Fire safety and egress violations\n▸ Building maintenance and exterior upkeep standards',
+    exempt:'▸ Ordinary maintenance and repairs not altering structure\n▸ Agricultural buildings outside City limits\n▸ Work expressly exempted under the adopted building code',
+    summary:[{heading:'PERMIT REQUIRED — WHEN',body:'▸ New construction, additions, alterations\n▸ Demolition of structures\n▸ Electrical, plumbing, mechanical system work\n▸ Change of occupancy classification'},{heading:'STOP-WORK ORDER',body:'▸ Issued when: no permit, unsafe conditions, non-conforming work\n▸ All work must cease immediately\n▸ Posted on site — removing posting is a separate violation'},{heading:'UNSAFE STRUCTURE',body:'▸ Inspector may order immediate vacation\n▸ Owner must repair or demolish within specified period\n▸ City may demolish and assess costs as lien'},{heading:'NOTICE OF VIOLATION',body:'▸ Written notice describing violation and required correction\n▸ Reasonable compliance period set by inspector\n▸ Re-inspection scheduled — document everything'},{heading:'PENALTIES',body:'▸ Working without permit: $500–$1,000/day\n▸ Failure to comply with order: $100–$500/day\n▸ Criminal referral possible for repeated/willful violations'},{heading:'APPEALS',body:'▸ Building Code Board of Appeals\n▸ Filed within 30 days of order\n▸ Work may be stayed pending appeal at Board discretion'},{heading:'⚡ FIELD DECISION FLOW',body:'Observe condition → Permit check → Is it permitted?\nYes, permitted → Inspect for code compliance\nNo permit → Stop-work order + Notice of Violation\nUnsafe? → Immediate vacation order\nCompliance period set → Reinspect → Still non-compliant?\nEscalate: fines + possible criminal referral'}],
+    ord_header:'St. Louis Building Code — IBC Adoption & Local Amendments',
+    ord_body:'City of St. Louis, Missouri — Building Code Enforcement Reference\n\nAUTHORITY\n\nThe Building Division of the City of St. Louis enforces the International Building Code (IBC) as locally adopted and amended by the City of St. Louis. Authority derives from City Code Chapter 25 (Buildings) and related chapters.\n\nPERMITS — WHEN REQUIRED\n\nA building permit is required before commencing any of the following:\n• Construction, reconstruction, alteration, repair, or demolition of any building or structure\n• Installation, alteration, or repair of any electrical, plumbing, or mechanical system\n• Change in occupancy or use of a building\n• Excavation or grading on any property\n\nEXEMPTIONS FROM PERMIT REQUIREMENT\n\nThe following do not require a building permit:\n• One-story detached accessory structures (sheds, playhouses) under 200 sq ft\n• Fences not over 7 feet high\n• Painting, papering, tiling, carpeting, and similar finish work\n• Ordinary maintenance and repairs that do not alter the structural system\n\nINSPECTIONS\n\nAll permitted work is subject to the following inspections:\n• Foundation inspection (before pouring concrete)\n• Framing inspection (before insulation/drywall)\n• Rough-in inspection (electrical, plumbing, mechanical)\n• Final inspection (before occupancy)\n\nThe inspector shall have the authority to enter any structure at reasonable times for inspection purposes.\n\nSTOP-WORK ORDERS\n\nA stop-work order may be issued when:\n• Work is proceeding without a required permit\n• Work is not in accordance with approved plans\n• Work creates an imminent danger\n\nAll work must cease upon posting of a stop-work order. Failure to comply is a separate violation.\n\nUNSAFE STRUCTURES\n\nWhen an inspector determines a structure is unsafe, the inspector may:\n• Order the immediate vacation of the structure\n• Order the owner to repair or demolish within a specified time\n• Have the City perform the work if the owner fails to comply\n• Assess all costs as a lien against the property\n\nVIOLATIONS AND PENALTIES\n\n• Working without a permit: $500 minimum per day\n• Failure to comply with a notice of violation: $100–$500 per day\n• Failure to comply with a stop-work order: $500–$1,000 per day\n• Each day of violation is a separate offense\n\nAPPEALS\n\nAppeals of any order or decision of the Building Commissioner shall be filed with the Building Code Board of Appeals within thirty (30) days of the order. The Board may grant a stay of the order pending appeal.\n\nNote: This is a working reference. For official code text, consult the City of St. Louis Building Division or the Municipal Code.'
+  },
+  {
+    id:'housing_inspector',
+    label:'Housing Conservation Inspector — Neighborhood Stabilization',
+    whoami:'I am a duly authorized Housing Conservation Inspector for the City of St. Louis Neighborhood Stabilization Office, enforcing the City Housing Conservation Code and property maintenance standards.',
+    authority:'▸ Enter & inspect occupied and vacant residential properties\n▸ Issue notices of violation and compliance orders\n▸ Post properties as unfit for habitation\n▸ Refer properties for City receivership or demolition\n▸ Assess civil penalties $50–$500/day',
+    enforce:'▸ Exterior maintenance: walls, roofs, windows, foundations\n▸ Interior habitability: heating, sanitation, water, electrical\n▸ Vacant building registration and security\n▸ Rental property licensing compliance\n▸ Rat and pest harborage conditions',
+    exempt:'▸ New construction under active building permit\n▸ Agricultural use structures outside residential classification\n▸ Properties under active City receivership already',
+    summary:[{heading:'EXTERIOR VIOLATIONS',body:'▸ Deteriorated/missing siding, masonry, roof covering\n▸ Broken/boarded windows beyond allowed period\n▸ Inoperable or missing gutters/downspouts\n▸ Deteriorated/missing foundation covering'},{heading:'INTERIOR HABITABILITY',body:'▸ Heating system must maintain 65°F Oct–May\n▸ Hot and cold running water required\n▸ Sanitary facilities in working order\n▸ Electrical service adequate and safe'},{heading:'VACANT BUILDINGS',body:'▸ Must be registered with the City within 30 days of vacancy\n▸ Annual registration fee applies\n▸ Must be secured: doors, windows, all openings\n▸ Failure to register: $500/day'},{heading:'NOTICE PROCESS',body:'▸ Written notice of violation issued to owner of record\n▸ Compliance period: 30 days standard (emergency: 24–72 hrs)\n▸ Reinspection scheduled automatically\n▸ Non-compliance → escalation to City receivership referral'},{heading:'PENALTIES',body:'▸ Standard violation: $50–$500/day\n▸ Vacant building non-registration: $500/day\n▸ Failure to comply with unfit order: $500/day'},{heading:'UNFIT FOR HABITATION',body:'▸ Posted when: no heat, no water, structural failure, pest infestation\n▸ Occupants must vacate immediately\n▸ Owner must correct before re-occupancy'},{heading:'⚡ FIELD DECISION FLOW',body:'Complaint received OR vacant building observed\nSchedule inspection → Document all violations with photos\nIssue written notice → Set compliance period\nReinspect → Compliant? → Close case\nNot compliant? → Civil penalty + escalation\nImmediate danger? → Unfit posting + 24-hr emergency order\nRepeated failure → Receivership referral'}],
+    ord_header:'St. Louis Housing Conservation Code — Ch. 25.12',
+    ord_body:'City of St. Louis, Missouri — Housing Conservation Code Reference\n\nAUTHORITY\n\nThe Neighborhood Stabilization Office enforces the St. Louis Housing Conservation Code (City Code Chapter 25.12) and the International Property Maintenance Code (IPMC) as locally adopted.\n\nSCOPE\n\nAll residential structures within the City of St. Louis, whether occupied or vacant, are subject to this code. This includes:\n• Single-family and multi-family residential buildings\n• Mixed-use buildings with residential units\n• Vacant residential structures\n\nEXTERIOR MAINTENANCE STANDARDS\n\nAll structures must be maintained in a sound and weathertight condition:\n• Exterior walls must be free of deterioration, holes, breaks, and loose/missing materials\n• Roofing must be maintained watertight and in good repair\n• Windows and doors must be weather-tight, glazed, and operable\n• Foundation walls must be maintained structurally sound\n• Gutters and downspouts must be attached and in good repair\n\nINTERIOR HABITABILITY STANDARDS\n\nAll occupied residential units must provide:\n• Adequate heating: minimum 65°F in all habitable rooms October 1 – May 1\n• Hot and cold running water from an approved source\n• Sanitary facilities: toilet, lavatory, and bathing facility in working order\n• Electrical service: adequate outlets, no exposed wiring, no overloaded circuits\n• Freedom from infestation by rodents, insects, or other pests\n\nVACANT BUILDINGS\n\nOwners of vacant residential buildings must:\n• Register the property with the City within 30 days of vacancy\n• Pay the annual vacant building registration fee\n• Secure all openings: doors, windows, and other points of entry\n• Maintain the exterior in compliance with all code requirements\n• Provide contact information for a responsible local agent\n\nFailure to register: civil penalty of $500 per day.\n\nRENTAL PROPERTY LICENSING\n\nOwners of rental residential properties must obtain and maintain a current Rental Property License from the City. The license is subject to inspection and renewal.\n\nNOTICES AND ORDERS\n\n• Standard notice of violation: 30-day compliance period\n• Emergency orders (immediate danger to health/safety): 24–72 hour compliance\n• Unfit for habitation posting: immediate vacation required\n\nService of notice: personal delivery, first-class mail, or posting on the property.\n\nPENALTIES\n\n• Standard violation: $50–$500 per day per violation\n• Vacant building non-registration: $500 per day\n• Failure to comply with unfit order: $500 per day\n• Each day of continued violation is a separate offense\n\nAPPEALS\n\nAppeals shall be filed with the Building Code Board of Appeals within thirty (30) days of the order or notice.\n\nNote: This is a working reference. For official code text, consult the Neighborhood Stabilization Office or the City of St. Louis Municipal Code.'
+  },
+  {
+    id:'refuse_inspector',
+    label:'Refuse Enforcement Inspector — Streets Department',
+    whoami:'I am a duly authorized Refuse Enforcement Inspector for the City of St. Louis Streets Department, enforcing ordinances related to solid waste, illegal dumping, and refuse storage on public and private property.',
+    authority:'▸ Inspect public and private property for refuse violations\n▸ Issue notices of violation and citations\n▸ Order immediate removal of illegally dumped material\n▸ Assess costs of City cleanup as lien against property\n▸ Civil penalties $100–$1,000 per violation',
+    enforce:'▸ Illegal dumping on public rights-of-way and private property\n▸ Improper refuse storage — containers, timing, placement\n▸ Bulk/large item placement violations\n▸ Commercial dumpster violations\n▸ Open burning of refuse',
+    exempt:'▸ Permitted construction debris — licensed contractor with active permit\n▸ City-operated transfer stations and approved waste facilities\n▸ Approved composting operations',
+    summary:[{heading:'ILLEGAL DUMPING',body:'▸ Dumping on any public property or private property without consent\n▸ Civil penalty: $100–$1,000 per incident\n▸ Criminal referral possible for large-scale/repeat dumping\n▸ Responsible party: the person who dumped, and property owner if knowingly allowed'},{heading:'REFUSE STORAGE',body:'▸ Containers must have tight-fitting lids\n▸ Set out no earlier than 24 hrs before collection\n▸ Returned to storage within 24 hrs after collection\n▸ Stored out of public view when not at curb'},{heading:'BULK ITEMS',body:'▸ Scheduled bulk pickup only — no curb abandonment between cycles\n▸ Electronics/tires: no curbside — must use designated drop-off\n▸ Overage: property owner responsible for private hauler'},{heading:'COMMERCIAL DUMPSTERS',body:'▸ Must be on approved surface, screened from public view\n▸ Lid must close — no overflowing\n▸ Licensed waste hauler required for commercial accounts'},{heading:'PENALTIES',body:'▸ First offense: $100–$500\n▸ Repeat offense: $500–$1,000\n▸ City cleanup costs assessed as property lien'},{heading:'APPEALS',body:'▸ 10 days to request hearing before Streets Department hearing officer\n▸ Filing appeal does not stay compliance obligation'},{heading:'⚡ FIELD DECISION FLOW',body:'Observe violation → Document with photos + location\nIdentify responsible party (person observed dumping or property owner)\nIssue citation / notice of violation\nIllegal dump on public ROW → Request City cleanup crew\nCity cleanup costs → assess as lien to adjacent property owner\nRepeat offender → Criminal referral + enhanced penalty'}],
+    ord_header:'St. Louis Refuse Ordinances — Ch. 11.36 & Related',
+    ord_body:'City of St. Louis, Missouri — Solid Waste and Refuse Enforcement Reference\n\nAUTHORITY\n\nThe Streets Department enforces City of St. Louis ordinances governing solid waste, illegal dumping, and refuse storage, primarily under City Code Chapter 11.36 (Solid Waste) and related chapters.\n\nILLEGAL DUMPING\n\nIt is unlawful to deposit, throw, or cause to be deposited any garbage, refuse, rubbish, or other waste material upon:\n• Any public street, alley, sidewalk, or right-of-way\n• Any public park, open space, or waterway\n• Any private property without the written consent of the owner\n\nPenalty: $100–$1,000 per incident. Each deposit is a separate offense.\nCriminal referral possible for commercial-scale or repeated violations.\n\nThe property owner may be held jointly liable if they knowingly allow dumping to occur on their property.\n\nREFUSE STORAGE\n\nResidential refuse must be stored in:\n• Watertight containers with tight-fitting lids\n• Containers of sufficient size to contain all refuse generated between collections\n• Containers stored on the property, out of public view, except during the 24-hour set-out window\n\nSet-out rules:\n• Containers may not be placed at the curb more than 24 hours before the scheduled collection time\n• Containers must be returned to their storage location within 24 hours after collection\n\nBULK AND LARGE ITEM DISPOSAL\n\n• Large items (furniture, appliances) must be scheduled through the City\'s bulk pickup program\n• Electronics and tires must be taken to designated drop-off locations — no curbside disposal\n• Items left at curb outside of scheduled bulk pickup are a violation\n\nCOMMERCIAL REFUSE\n\nCommercial properties must:\n• Use a licensed private waste hauler\n• Keep dumpsters on an approved surface\n• Keep dumpster lids closed at all times — no overflowing\n• Screen dumpsters from public view per zoning requirements\n\nOPEN BURNING\n\nBurning of refuse, yard waste, or any material on private property or public right-of-way is prohibited within the City of St. Louis.\n\nPENALTIES\n\n• First offense: $100–$500 per violation\n• Second and subsequent offenses: $500–$1,000 per violation\n• City cleanup costs for illegal dump sites are assessed as a lien against the adjacent or responsible property\n• Criminal charges may be filed for willful or large-scale violations\n\nAPPEALS\n\nAppeals of civil citations shall be filed within ten (10) days with the Streets Department hearing officer.\n\nNote: This is a working reference. For official code text, consult the Streets Department or the City of St. Louis Municipal Code.'
+  },
+  {
+    id:'env_health_inspector',
+    label:'Environmental Health Inspector — Health Department',
+    whoami:'I am a duly authorized Environmental Health Inspector for the City of St. Louis Department of Health, enforcing ordinances and state regulations related to food safety, sanitation, vector control, and environmental nuisances.',
+    authority:'▸ Enter and inspect food establishments, public facilities, and relevant private property\n▸ Issue notices of violation, compliance orders, and citations\n▸ Order immediate closure of imminent health hazards\n▸ Condemn food products and equipment\n▸ Refer for license suspension or revocation',
+    enforce:'▸ Food establishment sanitation and safety standards\n▸ Rodent and vector control on private and public property\n▸ Sewage and septic system violations\n▸ Air quality and nuisance odor complaints\n▸ Public swimming pool and spa safety',
+    exempt:'▸ USDA-inspected federal meat processing facilities\n▸ Private residential kitchens not selling food to the public\n▸ Cottage food operations within state statutory limits',
+    summary:[{heading:'FOOD ESTABLISHMENT PRIORITIES',body:'▸ Critical violations: immediate correction required or closure\n▸ Non-critical: corrected by next inspection\n▸ Priority items: cooking temps, handwashing, date marking\n▸ Repeat critical violations → license suspension hearing'},{heading:'RODENT/VECTOR CONTROL',body:'▸ Property owner responsible for controlling harborage conditions\n▸ Notice to abate: 10 days for standard, 24–48 hrs for active infestation\n▸ City vector control may treat and bill owner\n▸ Failure to abate: $100–$500/day'},{heading:'IMMINENT HEALTH HAZARD',body:'▸ Loss of refrigeration, sewage backup, pest infestation, no potable water\n▸ Order immediate voluntary closure\n▸ Cannot reopen without inspector approval\n▸ Document with photos and written order'},{heading:'SEWAGE/SANITATION',body:'▸ No discharge of sewage to surface or ground except through approved system\n▸ Overflowing septic or sewer connection: emergency order within 24 hrs\n▸ Costs of City abatement assessed as property lien'},{heading:'PENALTIES',body:'▸ Food establishment: $100–$1,000 per violation per inspection\n▸ Vector/rodent failure: $100–$500/day\n▸ Operating after closure order: up to $1,000/day + criminal referral'},{heading:'APPEALS',body:'▸ Appeals to the Board of Health within 10 days\n▸ Closure orders for imminent hazard are NOT stayed by appeal'},{heading:'⚡ FIELD DECISION FLOW',body:'Receive complaint or routine inspection\nDocument all violations with photos and temperature logs\nClassify: critical (immediate) or non-critical (routine)\nCritical → Voluntary correction on-site or closure\nNon-critical → Written notice, next inspection date set\nImminent hazard → Written closure order, post on premises\nReopening only after inspector clears the facility'}],
+    ord_header:'St. Louis Health Code — Food Safety & Environmental Health',
+    ord_body:'City of St. Louis, Missouri — Environmental Health Enforcement Reference\n\nAUTHORITY\n\nThe City of St. Louis Department of Health enforces the City\'s Health Code (City Code Title 10) and Missouri state regulations (19 CSR 20-1) governing food safety, sanitation, vector control, and environmental nuisances.\n\nFOOD ESTABLISHMENT INSPECTIONS\n\nAll food establishments operating within the City must hold a current City of St. Louis Food Establishment License. Inspections are conducted:\n• Routinely based on risk category (1–4 times per year)\n• In response to complaints\n• As follow-up to previous violations\n\nViolation classification:\n• Priority violations: directly linked to foodborne illness risk — must be corrected during inspection or facility closes\n• Priority foundation violations: management practices supporting food safety\n• Core violations: general sanitation — corrected by next routine inspection\n\nCLOSURE — IMMINENT HEALTH HAZARD\n\nA food establishment must close immediately upon the inspector\'s order when:\n• There is loss of refrigeration affecting potentially hazardous food\n• There is sewage backup or overflow in food preparation areas\n• There is an active vermin infestation in food preparation areas\n• There is no potable water available\n• Any condition that poses an imminent danger to public health\n\nThe establishment may not reopen until the hazard is corrected and the inspector approves reopening.\n\nVECTOR AND RODENT CONTROL\n\nProperty owners are responsible for eliminating conditions that harbor or attract rodents and vectors. This includes:\n• Eliminating food sources (improperly stored refuse, composting)\n• Eliminating harborage (dense vegetation, debris piles, cluttered storage)\n• Sealing structural entry points\n\nNotice of violation: 10 days to abate. Emergency (active infestation): 24–48 hours.\n\nPenalty for failure to abate: $100–$500 per day.\n\nThe City may perform vector control treatments and assess costs against the property.\n\nSEWAGE AND SANITATION\n\nNo person may discharge sewage, wastewater, or other pollutants to:\n• Any surface water\n• The ground surface\n• Any storm sewer or drainage channel\n\nSeptic system failures must be addressed within 24 hours of notice.\n\nPENALTIES\n\n• Food establishment violations: $100–$1,000 per violation per inspection visit\n• Operating after a closure order: up to $1,000 per day plus possible criminal charges\n• Vector control non-compliance: $100–$500 per day\n• Sewage/sanitation violations: $100–$1,000 per day\n\nAPPEALS\n\nAppeals of any order shall be filed with the Board of Health within ten (10) days. Closure orders for imminent health hazards are NOT automatically stayed by the filing of an appeal.\n\nNote: This is a working reference. For official code text, consult the City of St. Louis Department of Health or the Municipal Code.'
+  },
+  {
+    id:'streets_inspector',
+    label:'Streets & Sidewalk Inspector — Streets Department',
+    whoami:'I am a duly authorized Streets and Sidewalk Inspector for the City of St. Louis Streets Department, responsible for enforcing ordinances governing public right-of-way maintenance, sidewalk conditions, and street use permits.',
+    authority:'▸ Inspect public rights-of-way, sidewalks, alleys, and adjacent private property\n▸ Issue notices to property owners for sidewalk repair\n▸ Order removal of encroachments from public ROW\n▸ Issue right-of-way use permits or revoke unauthorized use\n▸ Assess repair costs as special tax bill against property',
+    enforce:'▸ Defective, cracked, or sunken sidewalk panels\n▸ Encroachments into public right-of-way without permit\n▸ Obstruction of sidewalks, curb cuts, and alleys\n▸ Snow/ice removal obligations on adjacent private property\n▸ Illegal excavation or construction within the ROW',
+    exempt:'▸ Sidewalk defects caused by City-owned infrastructure (roots from City trees)\n▸ Portions of ROW under active City construction contract\n▸ Alleys that have been officially vacated by City ordinance',
+    summary:[{heading:'SIDEWALK REPAIR RESPONSIBILITY',body:'▸ Adjacent property owner is responsible for maintenance\n▸ Exception: damage caused by City tree roots — City responsible\n▸ Notice issued to property owner of record\n▸ 90-day standard compliance period for structural repairs'},{heading:'DEFECT STANDARDS',body:'▸ Vertical displacement ≥ ½ inch = tripping hazard = violation\n▸ Horizontal crack ≥ ¼ inch wide = violation\n▸ Settlement creating standing water = violation\n▸ Missing panels = violation requiring immediate temporary cover'},{heading:'ENCROACHMENTS',body:'▸ Nothing may be placed permanently in public ROW without a permit\n▸ Includes: steps, planters, signage, fences, A-frame signs\n▸ Temporary use (dumpster, scaffold): permit required\n▸ Unauthorized encroachment: immediate removal order + $200+/day'},{heading:'SNOW AND ICE',body:'▸ Property owner must clear sidewalk within 24 hours of snowfall end\n▸ Failure: City may clear and bill owner\n▸ Costs assessed as special tax bill\n▸ Repeat failure: escalating fines'},{heading:'PENALTIES',body:'▸ Sidewalk non-repair: $100–$500/day after compliance period\n▸ Unauthorized encroachment: $200+/day\n▸ City repair costs assessed as lien/tax bill'},{heading:'APPEALS',body:'▸ Appeal to Board of Public Service within 10 days of notice'},{heading:'⚡ FIELD DECISION FLOW',body:'Receive complaint or observe defect\nMeasure and document: is it ≥ ½ inch displacement?\nYes → Notice of violation to property owner\nTree root cause? → Determine City vs. owner responsibility\n90-day compliance clock → Reinspect\nNot repaired → City repair + special tax bill assessed\nEncroachment: Is it permitted? → No → Immediate removal order'}],
+    ord_header:'St. Louis Sidewalk & ROW Ordinances — Ch. 17.16 & Related',
+    ord_body:'City of St. Louis, Missouri — Streets and Sidewalk Enforcement Reference\n\nAUTHORITY\n\nThe Streets Department enforces City Code Chapter 17 (Streets, Sidewalks, and Public Places) and related chapters governing the maintenance and use of public rights-of-way.\n\nSIDEWALK MAINTENANCE\n\nThe owner of property abutting any public sidewalk is responsible for maintaining the sidewalk in a safe condition. This includes:\n• Keeping the surface smooth, even, and free of tripping hazards\n• Repairing cracks, settlement, or displacement promptly upon notice\n\nDEFECT STANDARDS — VIOLATION THRESHOLD\n\nA sidewalk defect constitutes a violation requiring repair when:\n• Vertical displacement between panels is ½ inch or greater\n• Horizontal crack width is ¼ inch or greater\n• Settlement creates ponding of water on the walking surface\n• Any panel is missing or broken through\n\nEXCEPTION — CITY TREE ROOTS\n\nWhen sidewalk damage is caused by roots from a City-owned tree growing in the adjacent parkway, the City of St. Louis (through the Forestry Division) bears responsibility for the repair. The inspector shall document the root cause before issuing a notice to the property owner.\n\nNOTICE AND COMPLIANCE PERIOD\n\n• Written notice of violation issued to the property owner of record\n• Standard compliance period: 90 days for structural repair\n• Emergency defects (immediate trip hazard, missing panels): 24–48 hours for temporary correction\n\nIf the owner fails to repair within the compliance period, the City may perform the repair and assess all costs as a special tax bill against the property.\n\nSNOW AND ICE REMOVAL\n\nProperty owners are required to remove snow and ice from the sidewalk abutting their property:\n• Within 24 hours after the cessation of snowfall\n• Creating a clear path of at least 36 inches wide\n\nThe City may clear the sidewalk and assess costs against the property if the owner fails to comply. Repeated violations result in escalating penalties.\n\nENCROACHMENTS IN PUBLIC RIGHT-OF-WAY\n\nNo person may place, install, or maintain any structure, object, or material permanently within the public right-of-way without a permit issued by the Streets Department.\n\nTemporary use permits are required for:\n• Construction dumpsters placed in the street or on the sidewalk\n• Scaffolding extending over or into the ROW\n• A-frame signs, café tables, or other commercial use of sidewalk\n\nUnauthorized encroachment: immediate removal order plus civil penalty of $200 minimum per day.\n\nEXCAVATION AND CONSTRUCTION IN ROW\n\nAny excavation, boring, or construction within the public right-of-way requires a Street Opening Permit from the Streets Department. All work must comply with City standards for compaction, paving, and restoration.\n\nPENALTIES\n\n• Sidewalk repair non-compliance: $100–$500 per day after compliance period\n• Unauthorized encroachment: $200 minimum per day\n• Snow removal failure: City cleanup costs plus $50–$250 per occurrence\n• Unauthorized street opening: $500 minimum per day\n\nAPPEALS\n\nAppeals of any notice or order shall be filed with the Board of Public Service within ten (10) days of the notice.\n\nNote: This is a working reference. For official code text, consult the Streets Department or the City of St. Louis Municipal Code.'
+  },
+  {
+    id:'arborist_inspector',
+    label:'Urban Forestry Inspector / Arborist — Forestry Division',
+    whoami:'I am a duly authorized Urban Forestry Inspector for the City of St. Louis Forestry Division, Department of Parks, Recreation & Forestry, responsible for enforcing ordinances governing trees on public rights-of-way and hazardous private trees.',
+    authority:'▸ Inspect trees on public rights-of-way and adjacent private property\n▸ Order removal or trimming of hazardous or diseased trees\n▸ Issue permits for tree removal on public ROW\n▸ Stop unauthorized tree removal or trimming on public ROW\n▸ Assess costs of City tree work against property',
+    enforce:'▸ Unauthorized removal or topping of City-owned parkway trees\n▸ Hazardous tree conditions on private property threatening public safety\n▸ Tree trimming encroaching on utility clearances without permit\n▸ Tree removal without required permit\n▸ Damage to City trees during construction',
+    exempt:'▸ Trees entirely on private property not posing public hazard\n▸ Routine maintenance pruning of private trees within property lines\n▸ Emergency tree work by utility companies in active outage situations',
+    summary:[{heading:'CITY TREE vs. PRIVATE TREE',body:'▸ City owns trees in parkway (between sidewalk and curb)\n▸ Homeowner may NOT remove or top City trees without permit\n▸ Private trees entirely within property lines: owner responsibility\n▸ Private tree threatening public safety: inspector may order removal'},{heading:'PARKWAY TREE PERMIT',body:'▸ Required for ANY work on City-owned parkway trees\n▸ Application to Forestry Division\n▸ Only licensed arborists may perform permitted work\n▸ Unauthorized topping: $500 + restoration costs'},{heading:'HAZARDOUS TREE ORDERS',body:'▸ Inspector may order removal of private tree threatening public ROW\n▸ Written notice to property owner: 30 days standard\n▸ Emergency (imminent failure): 24–72 hours\n▸ City may remove and bill owner if non-compliant'},{heading:'CONSTRUCTION PROTECTION',body:'▸ Tree protection zone: 1 foot radius per inch of trunk diameter\n▸ No fill, compaction, or trenching within protection zone\n▸ Damage to City tree during construction: $500–$5,000 + restoration'},{heading:'PENALTIES',body:'▸ Unauthorized parkway tree removal: $500 minimum + replacement\n▸ Unauthorized topping: $500 + arboricultural restoration\n▸ Failure to comply with hazard order: $100–$500/day + City removal costs'},{heading:'APPEALS',body:'▸ 10 days to appeal to Parks & Recreation Director\n▸ Emergency orders may not be stayed'},{heading:'⚡ FIELD DECISION FLOW',body:'Complaint received or condition observed\nIs the tree in the public ROW/parkway? → City tree\nCity tree damaged/removed without permit? → Citation + restoration order\nPrivate tree: is it hazardous to public ROW or adjacent property?\nYes → Notice to property owner, 30-day compliance\nEmergency → 24–72 hr order\nNon-compliant → City removes, costs assessed as lien'}],
+    ord_header:'St. Louis Tree Ordinance — Ch. 34 (Parks) & Related',
+    ord_body:'City of St. Louis, Missouri — Urban Forestry Enforcement Reference\n\nAUTHORITY\n\nThe Forestry Division enforces the City of St. Louis Tree Ordinance (City Code Chapter 34 — Parks and Recreation, Tree Section) and related regulations governing public trees and hazardous private trees.\n\nCITY-OWNED TREES\n\nThe City of St. Louis owns all trees located within the public right-of-way, including trees planted in the parkway strip between the sidewalk and the curb. No person may:\n• Remove a City-owned parkway tree without a written permit from the Commissioner of Forestry\n• Top, severely prune, or otherwise damage a City-owned tree without a permit\n• Attach signs, cables, fences, or other objects to a City-owned tree\n\nPERMITS FOR WORK ON CITY TREES\n\nAny property owner or contractor wishing to perform work on a City-owned parkway tree must:\n• Submit a Tree Work Permit Application to the Forestry Division\n• Have all work performed by a licensed and insured arborist\n• Obtain written approval before commencing any work\n\nVIOLATIONS — CITY TREES\n\n• Unauthorized removal of a City tree: $500 minimum civil penalty plus the cost of replacement with a comparable tree\n• Unauthorized topping or severe pruning: $500 plus arboricultural restoration costs\n• Damage to City tree during construction: $500–$5,000 depending on severity, plus replacement cost\n\nPRIVATE TREES — HAZARD ORDERS\n\nWhen a private tree creates a hazard to the public right-of-way, adjacent property, or the general public, the inspector may:\n• Issue a written order to the property owner to remove or abate the hazard\n• Set a compliance period of 30 days for standard hazards\n• Set an emergency compliance period of 24–72 hours for imminent failure conditions\n\nIf the property owner fails to comply, the City may remove the tree and assess all costs as a lien against the property.\n\nCONSTRUCTION TREE PROTECTION\n\nDuring construction on or adjacent to property containing City trees, the contractor must:\n• Establish and maintain a tree protection zone of at least 1 foot radius per inch of trunk diameter at breast height (DBH), measured at 4.5 feet above grade\n• Not permit fill, soil compaction, trenching, or equipment operation within the protection zone without written approval\n• Post fencing around the protection zone before commencing any soil disturbance\n\nPENALTIES\n\n• Unauthorized City tree removal: $500 minimum + replacement cost\n• Unauthorized topping or damage: $500 + restoration cost\n• Construction damage to City tree: $500–$5,000 + replacement\n• Failure to comply with hazard removal order: $100–$500 per day\n• City removal costs assessed as a lien against the property\n\nAPPEALS\n\nAppeals of any order or notice shall be filed with the Director of Parks, Recreation & Forestry within ten (10) days of the order. Emergency orders may not be stayed pending appeal.\n\nNote: This is a working reference. For official code text, consult the Forestry Division or the City of St. Louis Municipal Code.'
+  },
+  {
+    id:'animal_control',
+    label:'Animal Control Officer — Department of Health',
+    whoami:'I am a duly authorized Animal Control Officer for the City of St. Louis Department of Health, responsible for enforcing ordinances governing animal welfare, dangerous animals, licensing, and public safety related to animals.',
+    authority:'▸ Enter property to investigate animal complaints with proper authority\n▸ Impound animals in violation of City ordinances\n▸ Issue citations and notices of violation\n▸ Order quarantine of animals that have bitten or exposed persons\n▸ Euthanize animals that pose an imminent public safety threat',
+    enforce:'▸ Unlicensed dogs and cats\n▸ Animals at large (running loose)\n▸ Dangerous and vicious animal designations\n▸ Animal cruelty, neglect, and abandonment\n▸ Rabies vaccination requirements',
+    exempt:'▸ Working police K-9s on duty\n▸ Licensed guide and service animals\n▸ Animals in licensed veterinary facilities\n▸ USDA-licensed research facilities',
+    summary:[{heading:'LICENSING',body:'▸ All dogs and cats 4 months and older must be licensed annually\n▸ License requires proof of current rabies vaccination\n▸ Failure to license: $100 minimum per animal\n▸ License tags must be worn when animal is off property'},{heading:'ANIMALS AT LARGE',body:'▸ No dog or cat may run at large within City limits\n▸ Dogs must be on leash in public\n▸ First offense: $100 + impound fee\n▸ Repeat offense: $250 + impound fee + potential dangerous animal review'},{heading:'DANGEROUS ANIMAL',body:'▸ Animal that has bitten, attacked, or menaced a person or domestic animal\n▸ Owner must: secure in locked enclosure, muzzle in public, post warning signs\n▸ Repeat attack or severe injury → dangerous animal hearing → possible euthanasia order\n▸ Owner liability for all damages'},{heading:'CRUELTY & NEGLECT',body:'▸ Animals must have adequate food, water, shelter, and veterinary care\n▸ Tethering: minimum 10-foot lead, never for more than 12 hours\n▸ Cruelty: criminal referral to police + civil penalties\n▸ Seizure of animals in severe neglect cases'},{heading:'BITE QUARANTINE',body:'▸ Any animal that has bitten a person must be quarantined 10 days\n▸ Quarantine may be home quarantine with owner (licensed animals) or at shelter\n▸ Owner must provide rabies vaccination records immediately'},{heading:'PENALTIES',body:'▸ Unlicensed animal: $100+\n▸ Animal at large: $100–$250\n▸ Dangerous animal violations: $500–$1,000\n▸ Cruelty/neglect: criminal charges (Class A misdemeanor or felony)'},{heading:'⚡ FIELD DECISION FLOW',body:'Complaint received or animal observed at large\nIs animal licensed and vaccinated? → Check tag + owner info\nAnimal at large → Impound + citation to owner\nBite report → Quarantine order immediately\nNeglect/cruelty observed → Document + emergency seizure if severe\nDangerous animal complaint → Investigate, interview witnesses\nEvidence of danger → Dangerous animal notice to owner\nHearing scheduled → Officer presents evidence'}],
+    ord_header:'St. Louis Animal Control Ordinance — Ch. 10 (Animals)',
+    ord_body:'City of St. Louis, Missouri — Animal Control Enforcement Reference\n\nAUTHORITY\n\nThe City of St. Louis Department of Health enforces City Code Chapter 10 (Animals) governing animal licensing, animal at large, dangerous animals, cruelty, and related matters.\n\nANIMAL LICENSING\n\nAll dogs and cats four (4) months of age or older kept within the City must be licensed annually. Licensing requires:\n• Current rabies vaccination certificate\n• Payment of the annual license fee\n• License tag must be worn on the animal\'s collar whenever the animal is off the owner\'s property\n\nFailure to license: civil penalty of $100 minimum per unlicensed animal.\n\nANIMALS AT LARGE\n\nNo dog, cat, or other animal may run at large within the City of St. Louis. An animal is "at large" when it is off the owner\'s property and not under the direct control of a responsible person by leash, tether, or other physical restraint.\n\n• Dogs must be on a leash not exceeding 8 feet in length when on public property\n• First offense: $100 civil penalty plus impound and boarding fees\n• Second offense: $250 civil penalty plus impound and boarding fees\n• Third or subsequent offense: $500 civil penalty plus impound fees plus mandatory dangerous animal review\n\nDANGEROUS AND VICIOUS ANIMALS\n\nAn animal may be declared dangerous when it has:\n• Bitten or attacked any person or domestic animal without provocation\n• Repeatedly menaced or charged persons\n• Been trained or used for fighting\n\nDangerous animal requirements:\n• Must be confined in a locked, secure enclosure when on owner\'s property\n• Must be muzzled and on a leash when in public\n• Owner must post "Dangerous Animal" warning signs at all property entrances\n• Owner must notify Animal Control within 24 hours if the animal escapes\n\nPenalty for violation of dangerous animal requirements: $500–$1,000 per incident.\n\nA vicious animal determination (based on serious injury) may result in an order of euthanasia following a hearing.\n\nANIMAL CRUELTY AND NEGLECT\n\nIt is unlawful to:\n• Deprive any animal of adequate food, water, shelter, or veterinary care\n• Abandon any animal\n• Tether an animal for more than 12 hours in any 24-hour period\n• Tether an animal on a lead of less than 10 feet\n• Subject any animal to cruel or inhumane treatment\n\nCruelty violations are subject to criminal prosecution (Class A misdemeanor or Class D felony for aggravated cruelty) in addition to civil penalties.\n\nBITE QUARANTINE\n\nAny animal that has bitten a person must be quarantined for ten (10) days from the date of the bite to monitor for signs of rabies. Quarantine may be:\n• Home quarantine with the owner (if the animal is currently licensed and vaccinated)\n• Quarantine at an approved veterinary facility or the City animal shelter\n\nThe owner must produce rabies vaccination records upon request.\n\nIMPOUNDMENT\n\nAnimals impounded by Animal Control may be:\n• Reclaimed by the owner upon payment of impound and boarding fees and production of license/vaccination records\n• Made available for adoption after the statutory hold period\n• Euthanized if unclaimed after the hold period or upon a court order\n\nPENALTIES\n\n• Unlicensed animal: $100 per animal\n• Animal at large, first offense: $100 plus impound fees\n• Animal at large, subsequent offenses: $250–$500 plus impound fees\n• Dangerous animal violations: $500–$1,000\n• Cruelty/neglect: criminal charges plus civil penalty up to $1,000\n\nAPPEALS\n\nAppeals of dangerous animal determinations or other orders shall be filed with the Department of Health within ten (10) days of the order.\n\nNote: This is a working reference. For official code text, consult the City of St. Louis Department of Health or the Municipal Code.'
+  },
+  {
+    id:'park_officer',
+    label:'Park Ranger / Park Officer — Parks, Recreation & Forestry',
+    whoami:'I am a duly authorized Park Officer for the City of St. Louis Department of Parks, Recreation & Forestry, responsible for enforcing park rules, ordinances, and protecting public park facilities and natural resources.',
+    authority:'▸ Enforce park rules and City ordinances within public parks\n▸ Issue citations and notices of violation\n▸ Order persons to leave City park property for rule violations\n▸ Coordinate with St. Louis Metropolitan Police for criminal matters\n▸ Protect City park property and natural resources',
+    enforce:'▸ Park hours violations (after-hours use)\n▸ Alcohol and open container violations in parks\n▸ Damage or vandalism to park facilities\n▸ Prohibited activities: off-road vehicles, camping, fires without permit\n▸ Commercial activity in parks without permit',
+    exempt:'▸ Permitted special events with valid City parks permit\n▸ Designated off-leash dog areas (leash rules vary by park zone)\n▸ Permitted athletic leagues and organized sports\n▸ City-contracted park maintenance crews',
+    summary:[{heading:'PARK HOURS',body:'▸ City parks: open dawn to dusk unless otherwise posted\n▸ After-hours presence: $100 civil citation\n▸ Persistent violations: criminal trespass referral to police'},{heading:'PROHIBITED ACTIVITIES',body:'▸ No alcohol without special permit\n▸ No open fires without permit (grills in designated areas only)\n▸ No motorized vehicles except in designated areas\n▸ No camping or overnight stays\n▸ No commercial vending without permit'},{heading:'PARK DAMAGE/VANDALISM',body:'▸ Damage to City park property: civil penalty + cost of repair\n▸ Criminal vandalism referral to police for significant damage\n▸ Document with photos: facility, damage, responsible party'},{heading:'DOGS IN PARKS',body:'▸ Dogs must be on leash (max 8 ft) in all park areas unless in designated off-leash zone\n▸ Owner must clean up after animal\n▸ Aggressive or dangerous animal: report to Animal Control\n▸ First offense: $50–$100 citation'},{heading:'PERMITS REQUIRED',body:'▸ Special events: parks permit required for groups >25\n▸ Commercial filming: permit + fee\n▸ Amplified sound: permit required\n▸ Park shelters/pavilions: reservation required'},{heading:'PENALTIES',body:'▸ After-hours: $100\n▸ Alcohol: $100–$500\n▸ Prohibited activity: $50–$500\n▸ Damage: civil penalty + full restoration cost'},{heading:'⚡ FIELD DECISION FLOW',body:'Observe violation or receive complaint\nIs it a safety emergency? → Call SLMPD immediately\nCivil violation → Issue citation or verbal warning\nAfter-hours → Order to leave + citation if non-compliant\nDamage/vandalism → Document, get ID, refer to SLMPD for criminal\nProhibited commercial activity → Cease and desist order + citation\nPermit question → Verify permit on file with Parks Department'}],
+    ord_header:'St. Louis Park Rules Ordinance — Ch. 34 (Parks)',
+    ord_body:'City of St. Louis, Missouri — Park Rules and Regulations Enforcement Reference\n\nAUTHORITY\n\nThe Department of Parks, Recreation & Forestry enforces City Code Chapter 34 (Parks and Recreation) and park rules established by the Board of Public Service governing the use of City parks and recreational facilities.\n\nPARK HOURS\n\nCity parks are open to the public from dawn to dusk, unless otherwise posted at the specific facility. Some parks with lighting may have extended hours as posted. Being present in a park after closing hours is a civil violation.\n\nPenalty: $100 per occurrence. Repeated violations may result in criminal trespass charges.\n\nPROHIBITED ACTIVITIES IN CITY PARKS\n\nThe following are prohibited without a valid permit:\n• Possession or consumption of alcoholic beverages\n• Open fires or bonfires (charcoal grills in designated grill areas are permitted)\n• Operation of motorized vehicles or off-road vehicles\n• Overnight camping or sleeping\n• Commercial vending, sales, or solicitation\n• Amplified sound systems\n• Organized events with more than 25 participants\n\nDAMAGE TO PARK PROPERTY\n\nAny person who damages, destroys, defaces, or removes any City park property, facility, or natural resource is subject to:\n• Civil penalty of $100 minimum plus the full cost of restoration or replacement\n• Criminal prosecution for vandalism (Section 569.090 RSMo) for damage meeting the criminal threshold\n\nPark officers shall document all damage with photographs and, where possible, identify the responsible party.\n\nDOGS IN PARKS\n\nDogs are permitted in City parks on a leash not exceeding eight (8) feet in length. Dog owners must:\n• Keep their dog under control at all times\n• Clean up and properly dispose of animal waste\n• Not allow their dog to harass, threaten, or attack park visitors or other animals\n\nDesignated off-leash areas: dogs may be off-leash only in officially designated off-leash zones as posted.\n\nViolation: $50–$100 civil citation. Dangerous animal situations: refer to Animal Control.\n\nPERMITS\n\nThe following activities require advance application and approval from the Parks Department:\n• Special events (25 or more participants): Special Event Permit\n• Commercial filming or photography: Commercial Film Permit\n• Amplified sound: Sound Permit\n• Pavilion or shelter reservations: Facility Reservation\n\nNo commercial activity, fundraising, or organized athletic league may operate in a City park without a valid permit.\n\nPENALTIES\n\n• After-hours violation: $100\n• Alcohol without permit: $100–$500\n• Prohibited activity: $50–$500 depending on severity\n• Commercial activity without permit: $200–$1,000\n• Property damage: civil penalty plus full cost of repair or replacement\n\nAPPEALS\n\nAppeals of civil citations may be filed with the Parks Department administrative hearing officer within ten (10) days of the citation.\n\nNote: This is a working reference. For official code text, consult the Department of Parks, Recreation & Forestry or the City of St. Louis Municipal Code.'
+  },
+  {
+    id:'fire_inspector',
+    label:'Fire Prevention Inspector — Fire Department',
+    whoami:'I am a duly authorized Fire Prevention Inspector for the City of St. Louis Fire Department, Bureau of Fire Prevention, responsible for enforcing the International Fire Code and City fire safety ordinances.',
+    authority:'▸ Enter and inspect any building or premises at reasonable times\n▸ Issue notices of violation and compliance orders\n▸ Order immediate cessation of operations posing imminent fire hazard\n▸ Revoke or recommend revocation of occupancy permits\n▸ Refer willful violations for criminal prosecution',
+    enforce:'▸ Blocked or obstructed fire exits, corridors, and egress paths\n▸ Malfunctioning fire suppression and detection systems\n▸ Improper storage of flammable and hazardous materials\n▸ Overcrowding and occupancy load violations\n▸ Illegal fireworks storage or use',
+    exempt:'▸ Single-family residential dwellings (limited scope — smoke detector compliance excepted)\n▸ Agricultural storage structures outside residential areas\n▸ BATF-licensed federal explosives storage facilities',
+    summary:[{heading:'EGRESS VIOLATIONS',body:'▸ No obstruction of any exit, corridor, stairway, or egress path\n▸ Exit signs and emergency lighting must be functional\n▸ Exit doors must be openable from inside without special knowledge\n▸ Immediate correction required — closure order if not addressed'},{heading:'FIRE SUPPRESSION SYSTEMS',body:'▸ Sprinkler systems must be tested annually by licensed contractor\n▸ Fire extinguishers: monthly visual check, annual certification\n▸ Fire alarm systems: annual inspection and test\n▸ Impaired system: notify fire department, implement fire watch'},{heading:'HAZARDOUS MATERIALS STORAGE',body:'▸ Flammables stored per IFC Table: quantity limits by occupancy\n▸ Proper containers, labeling, ventilation required\n▸ MSDS/SDS sheets accessible on site\n▸ Violations: immediate reduction to code-compliant quantities'},{heading:'OCCUPANCY LOAD',body:'▸ Posted maximum occupancy may not be exceeded\n▸ Overcrowding: immediate order to reduce occupancy\n▸ Event venues: pre-event walk-through required for 300+ occupancy'},{heading:'PENALTIES',body:'▸ Non-critical violation: $100–$500/day after compliance period\n▸ Imminent hazard/non-compliance with closure order: $500–$2,000/day\n▸ Criminal referral for willful or knowing violations'},{heading:'APPEALS',body:'▸ Appeal to Fire Code Board of Appeals within 30 days\n▸ Imminent hazard closure orders are NOT stayed by appeal'},{heading:'⚡ FIELD DECISION FLOW',body:'Routine inspection or complaint received\nDocument all violations with photos\nClassify: imminent hazard vs. non-critical\nImminent hazard → Closure order or immediate correction on-site\nNon-critical → Written notice, set compliance period\nReinspect → Compliant? → Close inspection record\nNot compliant → Civil penalty + escalation\nWillful/knowing? → Criminal referral'}],
+    ord_header:'St. Louis Fire Code — IFC Adoption & Local Amendments',
+    ord_body:'City of St. Louis, Missouri — Fire Prevention Enforcement Reference\n\nAUTHORITY\n\nThe City of St. Louis Fire Department Bureau of Fire Prevention enforces the International Fire Code (IFC) as locally adopted and amended, and City Code Chapter 23 (Fire Prevention).\n\nSCOPE\n\nThese regulations apply to all occupancies within the City of St. Louis, including:\n• Commercial and industrial buildings\n• Multi-family residential buildings (3 or more units)\n• Public assembly occupancies\n• Storage facilities\n\nEGRESS REQUIREMENTS\n\nAll means of egress — including exit doors, corridors, stairways, and discharge paths — must be:\n• Clear of all obstructions at all times\n• Fully illuminated with functional exit signs\n• Equipped with hardware operable from the egress side without special knowledge or effort\n• Of sufficient width and quantity for the posted occupancy load\n\nBlocking an exit or egress path is an imminent hazard requiring immediate correction. A closure order may be issued if the obstruction is not immediately removed.\n\nFIRE SUPPRESSION AND DETECTION SYSTEMS\n\n• Automatic fire sprinkler systems: annual inspection and test by a licensed fire protection contractor\n• Fire alarm systems: annual inspection, test, and certification\n• Portable fire extinguishers: monthly visual inspection by the occupant; annual service by a licensed contractor\n• Kitchen hood suppression systems: semi-annual cleaning and inspection\n\nWhen a fire suppression or detection system is out of service for more than four (4) hours, the fire department must be notified and a fire watch must be implemented.\n\nHAZARDOUS MATERIALS\n\nStorage of flammable, combustible, or hazardous materials must comply with IFC quantity limits for the occupancy classification. Requirements include:\n• Proper containers with secure lids and appropriate labeling\n• Adequate ventilation for areas where flammable vapors may accumulate\n• Safety Data Sheets (SDS) accessible on site for all hazardous materials\n• Separation from ignition sources per IFC Table requirements\n\nOCCUPANCY LOAD\n\nThe maximum posted occupancy of any occupied space may not be exceeded. For public assembly occupancies:\n• A pre-event inspection may be required for events with 300 or more attendees\n• Overcrowding is an imminent hazard requiring immediate reduction of occupancy\n\nFIREWORKS\n\nStorage, sale, and use of fireworks within the City of St. Louis is prohibited except:\n• Professional pyrotechnic displays with a valid City permit\n• Novelty sparklers and small consumer items as permitted under state law\n\nPENALTIES\n\n• Non-critical violation: $100–$500 per day after the compliance period\n• Imminent hazard non-compliance: $500–$2,000 per day\n• Operating after a closure order: $1,000–$2,000 per day plus possible criminal charges\n• Criminal prosecution for willful or knowing violations: Class A misdemeanor or higher depending on circumstances\n\nAPPEALS\n\nAppeals of any order or notice shall be filed with the Fire Code Board of Appeals within thirty (30) days. Imminent hazard closure orders are not stayed by the filing of an appeal.\n\nNote: This is a working reference. For official code text, consult the City of St. Louis Fire Department Bureau of Fire Prevention or the Municipal Code.'
+  }
+];
+
+function applyJobRole(jobId) {
+  const job = CITY_JOBS.find(j => j.id === jobId);
+  if (!job) return;
+  setCredsVal('roles_whoami_body', job.whoami);
+  setCredsVal('roles_authority_body', job.authority);
+  setCredsVal('roles_enforce_body', job.enforce);
+  setCredsVal('roles_exempt_body', job.exempt);
+  // Clear and set summary panels
+  for (let i = 0; i < 7; i++) {
+    const p = job.summary[i];
+    if (p) {
+      setCredsVal('sum_p' + (i+1) + '_heading', p.heading);
+      setCredsVal('sum_p' + (i+1) + '_body', p.body);
+    } else {
+      setCredsVal('sum_p' + (i+1) + '_heading', '');
+      setCredsVal('sum_p' + (i+1) + '_body', '');
+    }
+  }
+  setCredsVal('ord_header', job.ord_header);
+  setCredsVal('ord_body', job.ord_body);
+  localStorage.setItem('selected-job-role', jobId);
+  showToast('Role loaded: ' + job.label.split(' — ')[0] + ' ✓');
+  // If fullscreen authority panel is open, refresh it
+  const fsWrap = document.getElementById('fs-auth-wrap');
+  if (fsWrap) showFullscreen('authority');
+}
 const CREDS_DEFAULTS = {
   title: 'FIELD INSPECTOR',
   sub: 'Department · Division · Scope',
@@ -4421,7 +4796,7 @@ function showFullscreen(type) {
     const csbDept = STL_DEPARTMENTS.find(d => d.id === 'csb');
     let html = '<div style="padding:10px 0 30px">'
       + '<div style="font-family:\'Syne\',sans-serif;font-weight:800;font-size:1rem;color:var(--lime);margin-bottom:4px">QUESTIONS OR FOLLOW-UP?</div>'
-      + '<div style="font-size:0.55rem;color:rgba(200,230,201,0.5);font-family:\'Space Mono\',monospace;margin-bottom:18px">Contact information for follow-up questions</div>'
+      + '<div style="font-size:0.55rem;color:rgba(180,205,255,0.55);font-family:\'Space Mono\',monospace;margin-bottom:18px">Contact information for follow-up questions</div>'
       + buildDeptContactBlock(csbDept, true);
 
     // Selected departments
@@ -4466,7 +4841,13 @@ function showFullscreen(type) {
       <!-- ROLES VIEW -->
       <div id="fs-view-auth">
         <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--lime);margin-bottom:2px">MY ROLES &amp; AUTHORITY</div>
-        <div style="font-size:0.52rem;color:rgba(200,230,201,0.45);font-family:'Space Mono',monospace;margin-bottom:14px">City of St. Louis</div>
+        <div style="font-size:0.52rem;color:rgba(200,230,201,0.45);font-family:'Space Mono',monospace;margin-bottom:10px">City of St. Louis</div>
+        <div style="margin-bottom:14px">
+          <div style="font-size:0.55rem;color:rgba(200,230,201,0.6);font-family:'Syne',sans-serif;font-weight:700;margin-bottom:5px;letter-spacing:0.5px">SELECT YOUR POSITION</div>
+          <select id="job-role-select" onchange="applyJobRole(this.value)" style="width:100%;padding:9px 10px;border-radius:8px;border:1.5px solid rgba(126,200,80,0.4);background:#1a3320;color:var(--lime);font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;cursor:pointer;appearance:none;-webkit-appearance:none">
+            <option value="">— Choose your position to auto-fill —</option>
+          </select>
+        </div>
         ${buildRolesPanel('roles_whoami','rgba(255,255,255,0.07)','white')}
         ${buildRolesPanel('roles_authority','rgba(255,255,255,0.07)','white')}
         ${buildRolesPanel('roles_enforce','rgba(255,255,255,0.07)','white')}
@@ -4498,6 +4879,19 @@ function showFullscreen(type) {
         <div id="fs-ord-body" style="font-size:0.65rem;font-family:'Space Mono',monospace;color:rgba(220,240,222,0.9);line-height:1.9;white-space:pre-wrap;user-select:text;-webkit-user-select:text">${escHtml(getCredsVal('ord_body'))}</div>
       </div>
     </div>`;
+
+    // Populate job selector dropdown using DOM (avoids nested template literal issues)
+    const _jobSel = document.getElementById('job-role-select');
+    if (_jobSel) {
+      const _savedJob = localStorage.getItem('selected-job-role') || '';
+      CITY_JOBS.forEach(j => {
+        const opt = document.createElement('option');
+        opt.value = j.id;
+        opt.textContent = j.label;
+        if (j.id === _savedJob) opt.selected = true;
+        _jobSel.appendChild(opt);
+      });
+    }
 
     window.fsSetView = function(v) {
       ['auth','sum','ord'].forEach(n => {
@@ -4541,7 +4935,7 @@ function buildDeptContactBlock(dept, isCSB) {
   const showQR = isCSB && dept.url; // QR only for CSB contact
   return `<div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:16px;margin-bottom:14px">
     <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.82rem;color:white;margin-bottom:8px">${escHtml(dept.name)}</div>
-    <div style="font-size:0.65rem;font-family:'Space Mono',monospace;color:rgba(200,230,201,0.85);line-height:2">
+    <div style="font-size:0.65rem;font-family:'Space Mono',monospace;color:rgba(210,225,255,0.9);line-height:2">
       ${dept.phone ? '📞 '+escHtml(dept.phone)+'<br>' : ''}
       ${dept.address ? '📍 '+escHtml(dept.address)+'<br>' : ''}
       ${dept.url ? '🌐 <a href="'+escHtml(dept.url)+'" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none">'+escHtml(dept.url.replace('https://','').replace('http://',''))+'</a>' : ''}
@@ -4562,9 +4956,9 @@ function buildRolesPanel(key, bg, headingColor) {
   return `<div style="background:${bg};border-radius:12px;padding:14px;margin-bottom:10px;position:relative">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:6px">
       <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.76rem;color:${headingColor}">${heading}</div>
-      <button onclick="openTextEdit('Edit Panel','','${key}_heading','${key}_body')" style="padding:3px 8px;border:1px solid rgba(200,230,201,0.2);border-radius:5px;background:rgba(200,230,201,0.08);color:rgba(200,230,201,0.5);font-family:'Syne',sans-serif;font-weight:700;font-size:0.5rem;cursor:pointer;flex-shrink:0;white-space:nowrap">✏️</button>
+      <button onclick="openTextEdit('Edit Panel','','${key}_heading','${key}_body')" style="padding:3px 8px;border:1px solid rgba(200,230,201,0.2);border-radius:5px;background:rgba(200,230,201,0.08);color:rgba(180,205,255,0.55);font-family:'Syne',sans-serif;font-weight:700;font-size:0.5rem;cursor:pointer;flex-shrink:0;white-space:nowrap">✏️</button>
     </div>
-    <div style="font-size:0.63rem;font-family:'Space Mono',monospace;color:rgba(200,230,201,0.85);line-height:1.85;white-space:pre-wrap">${body}</div>
+    <div style="font-size:0.63rem;font-family:'Space Mono',monospace;color:rgba(210,225,255,0.9);line-height:1.85;white-space:pre-wrap">${body}</div>
   </div>`;
 }
 
@@ -4575,9 +4969,9 @@ function buildSummaryPanel(key, bg, borderColor, headingColor) {
   return `<div style="background:${bg};border-left:3px solid ${borderColor};border-radius:8px;padding:12px;margin-bottom:8px;position:relative">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:6px">
       <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.64rem;color:${headingColor}">${heading}</div>
-      <button onclick="openTextEdit('Edit Panel','','${key}_heading','${key}_body')" style="padding:3px 8px;border:1px solid rgba(200,230,201,0.2);border-radius:5px;background:rgba(200,230,201,0.08);color:rgba(200,230,201,0.5);font-family:'Syne',sans-serif;font-weight:700;font-size:0.5rem;cursor:pointer;flex-shrink:0;white-space:nowrap">✏️</button>
+      <button onclick="openTextEdit('Edit Panel','','${key}_heading','${key}_body')" style="padding:3px 8px;border:1px solid rgba(200,230,201,0.2);border-radius:5px;background:rgba(200,230,201,0.08);color:rgba(180,205,255,0.55);font-family:'Syne',sans-serif;font-weight:700;font-size:0.5rem;cursor:pointer;flex-shrink:0;white-space:nowrap">✏️</button>
     </div>
-    <div style="font-size:0.61rem;font-family:'Space Mono',monospace;color:rgba(200,230,201,0.85);line-height:1.85;white-space:pre-wrap">${body}</div>
+    <div style="font-size:0.61rem;font-family:'Space Mono',monospace;color:rgba(210,225,255,0.9);line-height:1.85;white-space:pre-wrap">${body}</div>
   </div>`;
 }
 
@@ -4719,10 +5113,26 @@ function swipeToTab(newIndex, direction) {
 })();
 
 // Boot the app
-init();
+try {
+  init();
+} catch(e) {
+  console.error('[STLCityRoute] init failed:', e);
+  document.getElementById('app').innerHTML = `
+    <div style="padding:40px 24px;text-align:center;font-family:'Syne',sans-serif;color:white">
+      <div style="font-size:2rem;margin-bottom:12px">⚠️</div>
+      <div style="font-weight:800;font-size:1rem;color:#e8a020;margin-bottom:8px">App failed to start</div>
+      <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);font-family:'Space Mono',monospace;margin-bottom:20px;line-height:1.7">
+        ${e.message || 'Unknown error'}<br>This is usually caused by corrupted local data.
+      </div>
+      <button onclick="if(confirm('Clear all app data and restart?')){localStorage.clear();location.reload();}"
+        style="padding:12px 24px;border:none;border-radius:10px;background:#e8a020;color:#1a1a1a;font-family:'Syne',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer">
+        🗑 Clear Data &amp; Restart
+      </button>
+    </div>`;
+}
 
 // Initialize dots after DOM ready
-buildSwipeDots();
+try { buildSwipeDots(); } catch(e) {}
 
 </script>
 </body>
